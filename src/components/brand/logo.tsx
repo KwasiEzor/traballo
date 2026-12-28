@@ -24,11 +24,11 @@ export function Logo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-        <LogoMark className="size-[18px]" />
+      <span className="grid size-9 place-items-center rounded-[0.625rem] bg-[#1c46b8] text-white">
+        <LogoMark className="size-5" />
       </span>
       {showWordmark && (
-        <span className="font-display text-lg font-semibold tracking-tight text-foreground">
+        <span className="font-display text-xl font-extrabold tracking-tight text-foreground">
           Traballo
         </span>
       )}

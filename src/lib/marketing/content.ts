@@ -92,33 +92,5 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const PILLARS = [
-  {
-    id: "site",
-    icon: "Globe",
-    title: "Site web professionnel",
-    description:
-      "Un site à votre métier, en ligne en 30 minutes. Template, couleurs, photos, zone d'intervention — sans toucher une ligne de code.",
-  },
-  {
-    id: "facturation",
-    icon: "FileCheck2",
-    title: "Factures conformes",
-    description:
-      "Devis et factures en quelques clics, au format Factur-X, transmissibles via PEPPOL. Relances de paiement automatiques.",
-  },
-  {
-    id: "agent-ia",
-    icon: "Sparkles",
-    title: "Agent IA 24 h/24",
-    description:
-      "Un assistant qui répond à vos visiteurs, qualifie la demande et propose un créneau. Vous récupérez un lead prêt à rappeler.",
-  },
-  {
-    id: "rendez-vous",
-    icon: "CalendarDays",
-    title: "Rendez-vous automatisés",
-    description:
-      "Vos clients réservent selon vos disponibilités réelles. Rappels e-mail et SMS pour diviser les rendez-vous manqués.",
-  },
-] as const;
+/** Home and pricing pages: the general questions, minus e-invoicing (on hold). */
+export const FAQ_HOME = FAQ_GENERAL.filter((f) => !f.q.includes("2026 / 2027"));

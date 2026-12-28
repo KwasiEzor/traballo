@@ -116,7 +116,7 @@ export function MarketingChat() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Fermer l'assistant" : "Poser une question à l'assistant"}
-        className="fixed bottom-5 right-5 z-50 flex size-13 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-lg transition-transform hover:scale-105"
+        className="fixed bottom-5 right-5 z-50 flex size-14 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-lg transition-transform hover:scale-105"
         style={{ width: "3.25rem", height: "3.25rem" }}
       >
         {open ? <X className="size-5" /> : <Mascot pose="assistant" size={44} />}
@@ -126,13 +126,13 @@ export function MarketingChat() {
         <div
           role="dialog"
           aria-label="Assistant Traballo"
-          className="fixed bottom-24 right-5 z-50 flex h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+          className="fixed bottom-24 right-5 z-50 flex h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-card shadow-xl"
         >
-          <div className="flex items-center gap-2.5 border-b border-border bg-primary px-4 py-3 text-primary-foreground">
+          <div className="flex items-center gap-2.5 bg-deep px-4 py-3.5 text-deep-foreground">
             <Sparkles className="size-4" />
             <div className="min-w-0">
               <p className="text-sm font-semibold">Assistant Traballo</p>
-              <p className="text-xs text-primary-foreground/80">
+              <p className="text-xs text-deep-muted">
                 {streaming ? "écrit…" : "Répond à vos questions produit"}
               </p>
             </div>
@@ -163,7 +163,7 @@ export function MarketingChat() {
                         key={s}
                         type="button"
                         onClick={() => send(s)}
-                        className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                        className="min-h-11 rounded-full bg-primary-subtle px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
                         {s}
                       </button>
@@ -213,12 +213,12 @@ export function MarketingChat() {
                   placeholder="Votre question…"
                   maxLength={2000}
                   disabled={streaming}
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring disabled:opacity-60"
+                  className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring disabled:opacity-60"
                 />
                 <Button
                   type="submit"
                   size="icon"
-                  className="size-9 shrink-0"
+                  className="size-11 shrink-0"
                   disabled={streaming || !input.trim()}
                   aria-label="Envoyer"
                 >

@@ -9,8 +9,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Section } from "@/components/marketing/section";
-import { GrainGradient } from "@/components/marketing/grain-gradient";
-import { DimensionMark } from "@/components/marketing/dimension-mark";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { turnstileSiteKey } from "@/lib/security/turnstile";
 import { ContactForm } from "./contact-form";
@@ -52,24 +51,12 @@ export default async function ContactPage({
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <GrainGradient className="opacity-70" />
-        <div className="container-page relative pt-16 pb-12 sm:pt-20 sm:pb-16">
-          <Reveal className="max-w-2xl">
-            <DimensionMark label="Contact" />
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-              Parlons de votre activité
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground">
-              Que vous hésitiez encore, que vous migriez depuis un autre outil ou
-              que vous ayez une question précise sur la conformité, on vous répond
-              en français — sans script commercial.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        title="Parlons de votre activité"
+        lede="Vous hésitez encore, vous changez d'outil ou vous avez une question précise ? On vous répond en français, sans script commercial."
+      />
 
-      <Section className="pt-12 sm:pt-16">
+      <Section className="pt-0 sm:pt-0">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* Left rail */}
           <Reveal className="space-y-4">
@@ -77,27 +64,25 @@ export default async function ContactPage({
               <a
                 key={c.title}
                 href={`mailto:${c.value}`}
-                className="group flex gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+                className="hover-lift group flex gap-4 rounded-2xl bg-card p-5"
               >
-                <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-subtle text-primary">
-                  <c.icon className="size-5" />
-                </div>
+                <c.icon className="mt-0.5 size-6 shrink-0 text-primary" />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 text-sm font-medium text-foreground">
+                  <div className="flex items-center gap-1 font-display text-lg font-bold text-foreground">
                     {c.title}
                     <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-[13px] text-primary">
+                  <div className="mt-0.5 truncate font-semibold text-primary">
                     {c.value}
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground text-pretty">
+                  <p className="mt-1 text-[15px] text-muted-foreground text-pretty">
                     {c.text}
                   </p>
                 </div>
               </a>
             ))}
 
-            <div className="space-y-2 rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+            <div className="space-y-2 rounded-2xl bg-muted p-5 text-[15px] text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Clock className="size-4 text-primary" />
                 Réponse sous un jour ouvré, du lundi au vendredi.
@@ -111,25 +96,19 @@ export default async function ContactPage({
             <p className="px-1 text-sm text-muted-foreground">
               Vous cherchez une réponse rapide ? La{" "}
               <Link
-                href="/fonctionnalites#faq"
+                href="/#faq"
                 className="font-medium text-primary hover:underline"
               >
                 foire aux questions
               </Link>{" "}
-              couvre la conformité, l&apos;hébergement et la migration.
+              couvre l&apos;essentiel.
             </p>
           </Reveal>
 
           {/* Form */}
           <Reveal delay={0.1}>
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-blueprint opacity-[0.3] [mask-image:radial-gradient(ellipse_70%_50%_at_100%_0%,black,transparent)]"
-              />
-              <div className="relative">
-                <ContactForm turnstileSiteKey={siteKey} defaultTopic={topic} />
-              </div>
+            <div className="rounded-3xl bg-card p-6 sm:p-9">
+              <ContactForm turnstileSiteKey={siteKey} defaultTopic={topic} />
             </div>
           </Reveal>
         </div>

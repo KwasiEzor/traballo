@@ -32,16 +32,18 @@ export function SiteHeader() {
 
   React.useEffect(() => setOpen(false), [pathname]);
 
+  // On the home page the header floats over the hero's blue panel.
+  const overHero = pathname === "/" && !scrolled;
+
   return (
     <header
       className={cn(
         "sticky top-0 z-40 w-full transition-colors duration-200",
-        scrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent"
+        overHero ? "bg-background xl:bg-transparent" : "bg-background",
+        scrolled && "shadow-md"
       )}
     >
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-18 items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Link href="/" aria-label="Accueil Traballo" className="rounded-md">
             <Logo />
@@ -49,7 +51,7 @@ export function SiteHeader() {
           <BetaBadge />
         </div>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden flex-1 items-center gap-1 pl-4 xl:flex">
           {MARKETING_NAV.map((item) => {
             const active = pathname === item.href;
             return (
@@ -57,10 +59,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-md px-3 py-3 text-base font-medium transition-colors",
                   active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "font-semibold text-primary"
+                    : "text-foreground hover:text-primary"
                 )}
               >
                 {item.label}
@@ -69,17 +71,21 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <ThemeToggle />
-          <Button asChild variant="ghost" size="sm">
+        <div className="hidden items-center gap-2 xl:flex">
+          <ThemeToggle className={cn(overHero && "text-white hover:bg-white/15 dark:text-white")} />
+          <Button
+            asChild
+            variant="ghost"
+            className={cn(overHero && "bg-white/12 text-white hover:bg-white/20")}
+          >
             <a href={`${APP_URL}/auth/signin`}>Se connecter</a>
           </Button>
-          <Button asChild size="sm">
-            <a href={`${APP_URL}/auth/signup`}>Commencer gratuitement</a>
+          <Button asChild variant={overHero ? "helmet" : "primary"}>
+            <a href={`${APP_URL}/auth/signup`}>Créer mon compte</a>
           </Button>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -89,7 +95,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-full max-w-xs p-0">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <div className="flex h-16 items-center gap-2 border-b border-border px-6">
+              <div className="flex h-16 items-center gap-2 px-6">
                 <Logo />
                 <BetaBadge />
               </div>
@@ -98,19 +104,19 @@ export function SiteHeader() {
                   <SheetClose asChild key={item.href}>
                     <Link
                       href={item.href}
-                      className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
+                      className="rounded-lg px-3 py-3 font-display text-2xl font-bold text-foreground hover:bg-muted"
                     >
                       {item.label}
                     </Link>
                   </SheetClose>
                 ))}
               </nav>
-              <div className="mt-auto flex flex-col gap-2 border-t border-border p-4">
+              <div className="mt-auto flex flex-col gap-2 p-4">
                 <Button asChild variant="outline" size="lg">
                   <a href={`${APP_URL}/auth/signin`}>Se connecter</a>
                 </Button>
                 <Button asChild size="lg">
-                  <a href={`${APP_URL}/auth/signup`}>Commencer gratuitement</a>
+                  <a href={`${APP_URL}/auth/signup`}>Créer mon compte gratuit</a>
                 </Button>
               </div>
             </SheetContent>

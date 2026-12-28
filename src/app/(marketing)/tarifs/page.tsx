@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ShieldCheck,
   MapPin,
-  RefreshCw,
   Sparkles,
-  CreditCard,
   MessagesSquare,
 } from "lucide-react";
 import { Section, SectionIntro } from "@/components/marketing/section";
@@ -13,22 +10,15 @@ import { PricingTiers } from "@/components/marketing/pricing-tiers";
 import { FeatureMatrix } from "@/components/marketing/feature-matrix";
 import { Faq } from "@/components/marketing/faq";
 import { CtaBand } from "@/components/marketing/cta-band";
-import { GrainGradient } from "@/components/marketing/grain-gradient";
-import { DimensionMark } from "@/components/marketing/dimension-mark";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { FAQ_GENERAL } from "@/lib/marketing/content";
+import { FAQ_HOME } from "@/lib/marketing/content";
 
 export const metadata: Metadata = {
   title: "Tarifs",
   description:
-    "Free pour toujours, Pro à 24 €/mois, Business à 39 €/mois. Facturation Factur-X, site web, agent IA et rendez-vous inclus. Sans engagement.",
+    "Free pour toujours, Pro à 24 €/mois, Business à 39 €/mois. Site web, factures, rendez-vous et assistant. Sans engagement.",
 };
-
-const REASSURANCE = [
-  { icon: CreditCard, label: "Sans carte bancaire à l'inscription" },
-  { icon: RefreshCw, label: "Changez de plan à tout moment" },
-  { icon: ShieldCheck, label: "Sans engagement, résiliable en un clic" },
-];
 
 const INCLUDED = [
   {
@@ -44,7 +34,7 @@ const INCLUDED = [
   {
     icon: Sparkles,
     title: "Mises à jour incluses",
-    text: "Nouvelles fonctionnalités, évolutions de conformité, améliorations : tout arrive sans surcoût.",
+    text: "Nouvelles fonctionnalités et améliorations : tout arrive sans surcoût.",
   },
 ];
 
@@ -63,95 +53,50 @@ const PRICING_FAQ = [
   },
   {
     q: "Y a-t-il des frais cachés ?",
-    a: "Non. Les seuls suppléments possibles sont les packs de SMS additionnels (5 € les 100 SMS) sur le plan Business, uniquement si vous les consommez.",
+    a: "Non. Vous payez le prix affiché, hors taxes, et rien d'autre.",
   },
-  ...FAQ_GENERAL.slice(0, 3),
+  ...FAQ_HOME.slice(0, 3),
 ];
 
 export default function TarifsPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <GrainGradient className="opacity-75" />
-        <div className="container-page relative py-20 text-center sm:py-24">
-          <Reveal className="mx-auto flex max-w-2xl flex-col items-center">
-            <DimensionMark label="Tarifs" />
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-              Un tarif clair, sans surprise
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground">
-              Tout est inclus dès le plan Pro : facturation conforme, site,
-              agent IA, rendez-vous. Pas de module payant à la carte, pas
-              d&apos;engagement.
-            </p>
-          </Reveal>
+      <PageHero
+        title="Un prix simple, sans engagement"
+        lede="Vous changez de plan ou vous arrêtez quand vous voulez. Aucune carte bancaire à l'inscription."
+      />
 
-          <RevealGroup className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {REASSURANCE.map((r) => (
-              <RevealItem key={r.label} className="flex items-center gap-2">
-                <r.icon className="size-4 text-primary" />
-                {r.label}
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Tiers */}
-      <Section className="pb-0 pt-16 sm:pt-20">
-        <Reveal>
-          <PricingTiers />
-        </Reveal>
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          Prix hors taxes. TVA applicable selon votre pays. Édité en Europe,
-          facturé en euros.
+      <Section className="bg-card">
+        <PricingTiers onWhite />
+        <p className="mt-6 text-[15px] text-muted-foreground">
+          Prix hors taxes. TVA applicable selon votre pays.
         </p>
       </Section>
 
-      {/* Inclus dans tous les plans */}
+      <Section className="bg-card pt-0 sm:pt-0">
+        <SectionIntro title="Tout comparer" />
+        <div className="mt-10">
+          <FeatureMatrix />
+        </div>
+      </Section>
+
       <Section>
-        <SectionIntro
-          eyebrow="Sans supplément"
-          title="Dans tous les plans, y compris le Free"
-        />
-        <RevealGroup className="mt-14 grid gap-6 md:grid-cols-3">
+        <SectionIntro title="Dans tous les plans, même le gratuit" />
+        <RevealGroup className="mt-9 grid gap-5 md:grid-cols-3">
           {INCLUDED.map((item) => (
-            <RevealItem key={item.title}>
-              <div className="hover-lift h-full rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <div className="grid size-11 place-items-center rounded-lg bg-primary-subtle text-primary">
-                  <item.icon className="size-5" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground text-pretty">
-                  {item.text}
-                </p>
-              </div>
+            <RevealItem key={item.title} className="h-full rounded-3xl bg-card p-7">
+              <item.icon className="size-7 text-primary" />
+              <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
+              <p className="mt-2 leading-normal text-muted-foreground text-pretty">{item.text}</p>
             </RevealItem>
           ))}
         </RevealGroup>
       </Section>
 
-      {/* Comparatif */}
-      <Section className="border-y border-border bg-muted/40">
-        <SectionIntro
-          align="left"
-          eyebrow="Comparatif"
-          title="Le détail, plan par plan"
-        />
-        <Reveal className="mt-10">
-          <FeatureMatrix />
-        </Reveal>
-      </Section>
-
       {/* FAQ */}
-      <Section>
+      <Section className="bg-card">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionIntro
-            align="left"
-            eyebrow="Questions sur les tarifs"
             title="Avant de vous décider"
             lede={
               <>
@@ -174,7 +119,6 @@ export default function TarifsPage() {
 
       <CtaBand
         title="Essayez gratuitement, décidez ensuite"
-        subtitle="Le plan Free vous laisse tout le temps de vous faire une idée."
       />
     </>
   );

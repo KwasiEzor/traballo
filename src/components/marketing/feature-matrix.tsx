@@ -1,81 +1,66 @@
-import { Fragment } from "react";
-import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FEATURE_MATRIX } from "@/lib/marketing/plans";
 
-function Cell({ value }: { value: string | boolean }) {
-  if (value === true)
-    return <Check className="mx-auto size-4 text-primary" aria-label="Inclus" />;
-  if (value === false)
-    return (
-      <Minus className="mx-auto size-4 text-muted-foreground/50" aria-label="Non inclus" />
-    );
-  return <span className="text-sm text-foreground">{value}</span>;
+const PLANS = ["Free", "Pro", "Business"] as const;
+
+function label(value: string | boolean): string {
+  if (value === true) return "Oui";
+  if (value === false) return "Non";
+  return value;
 }
 
 export function FeatureMatrix() {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
-      <table className="w-full min-w-[640px] text-sm">
-        <thead>
-          <tr className="border-b border-border bg-card">
-            <th className="w-2/5 px-4 py-4 text-left font-semibold text-foreground">
-              Fonctionnalité
-            </th>
-            {[
-              { name: "Free", featured: false },
-              { name: "Pro", featured: true },
-              { name: "Business", featured: false },
-            ].map((p) => (
-              <th
-                key={p.name}
-                className={cn(
-                  "px-4 py-4 text-center font-display font-semibold text-foreground",
-                  p.featured && "bg-primary-subtle/40"
-                )}
-              >
-                {p.name}
-                {p.featured && (
-                  <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wide text-primary">
-                    Populaire
-                  </span>
-                )}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {FEATURE_MATRIX.map((group) => (
-            <Fragment key={group.title}>
-              <tr className="bg-muted/60">
-                <td
-                  colSpan={4}
-                  className="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary"
-                >
-                  {group.title}
-                </td>
-              </tr>
-              {group.rows.map((row) => (
-                <tr
-                  key={row.label}
-                  className="border-b border-border transition-colors last:border-0 hover:bg-muted/40"
-                >
-                  <td className="px-4 py-3 text-foreground">{row.label}</td>
-                  <td className="px-4 py-3 text-center">
-                    <Cell value={row.free} />
-                  </td>
-                  <td className="bg-primary-subtle/25 px-4 py-3 text-center">
-                    <Cell value={row.pro} />
-                  </td>
-                  <td className="px-4 py-3 text-center">
-                    <Cell value={row.business} />
-                  </td>
+    <div className="space-y-12">
+      {FEATURE_MATRIX.map((group) => (
+        <div key={group.title}>
+          <h3 className="text-2xl font-bold">{group.title}</h3>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[36rem] border-collapse">
+              <thead>
+                <tr>
+                  <th scope="col" className="text-left">
+                    <span className="sr-only">Inclus</span>
+                  </th>
+                  {PLANS.map((p) => (
+                    <th
+                      key={p}
+                      scope="col"
+                      className={cn(
+                        "w-1/5 px-3 py-3 text-center font-bold",
+                        p === "Pro" && "rounded-t-lg bg-primary-subtle"
+                      )}
+                    >
+                      {p}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </Fragment>
-          ))}
-        </tbody>
-      </table>
+              </thead>
+              <tbody>
+                {group.rows.map((row) => (
+                  <tr key={row.label} className="border-t border-border">
+                    <th scope="row" className="py-4 pr-4 text-left font-medium">
+                      {row.label}
+                    </th>
+                    {[row.free, row.pro, row.business].map((v, i) => (
+                      <td
+                        key={PLANS[i]}
+                        className={cn(
+                          "px-3 py-4 text-center",
+                          v === false ? "text-muted-foreground" : "font-semibold",
+                          i === 1 && "bg-primary-subtle"
+                        )}
+                      >
+                        {label(v)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

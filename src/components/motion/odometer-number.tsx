@@ -7,7 +7,9 @@ import { cn } from "@/lib/utils";
 function Digit({ digit }: { digit: number }) {
   const reduced = useReducedMotion();
   return (
-    <span className="relative inline-block h-[1em] w-[1ch] overflow-hidden align-baseline">
+    // clip-path rather than overflow-hidden, which would drop the text baseline.
+    <span className="relative inline-block w-[1ch] text-center leading-none [clip-path:inset(0)]">
+      <span className="invisible">0</span>
       <motion.span
         className="absolute inset-x-0 top-0 flex flex-col"
         animate={{ y: `-${digit}em` }}

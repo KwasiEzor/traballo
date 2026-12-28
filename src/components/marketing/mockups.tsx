@@ -23,18 +23,18 @@ export function DashboardMock() {
         </div>
         <nav className="mt-4 space-y-0.5">
           {[
-            { icon: LayoutDashboard, label: "Tableau de bord", active: true },
+            { icon: LayoutDashboard, label: "Aujourd'hui", active: true },
             { icon: FileText, label: "Factures" },
             { icon: Users, label: "Clients" },
-            { icon: CalendarDays, label: "Rendez-vous" },
+            { icon: CalendarDays, label: "Agenda" },
             { icon: Globe, label: "Mon site" },
-            { icon: Sparkles, label: "Agent IA" },
+            { icon: Sparkles, label: "Assistant" },
           ].map((i) => (
             <div
               key={i.label}
               className={`flex items-center gap-2 rounded-md px-2 py-1.5 ${
                 i.active
-                  ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                  ? "bg-primary font-semibold text-primary-foreground"
                   : "text-muted-foreground"
               }`}
             >
@@ -48,7 +48,7 @@ export function DashboardMock() {
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <div className="font-display text-sm font-semibold text-foreground">
-            Bonjour, Jean 👋
+            Bonjour Jean
           </div>
           <div className="rounded-md bg-primary px-2.5 py-1 text-[10px] font-medium text-primary-foreground">
             Nouvelle facture

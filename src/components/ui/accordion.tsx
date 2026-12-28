@@ -30,7 +30,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 py-5 text-left text-[15px] font-medium transition-all outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring rounded-md [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-center justify-between gap-4 py-5 text-left text-lg font-semibold transition-all outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring rounded-md [&[data-state=open]>svg]:rotate-180",
           className
         )}
         {...props}
@@ -50,7 +50,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-[15px] text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+      className="overflow-hidden text-base text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
       <div className={cn("pb-5 pt-0 leading-relaxed", className)}>{children}</div>

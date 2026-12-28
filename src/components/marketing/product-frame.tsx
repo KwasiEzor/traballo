@@ -22,17 +22,17 @@ export function ProductFrame({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-card shadow-xl",
+        "overflow-hidden rounded-2xl bg-card shadow-lg",
         className
       )}
     >
-      <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-3 py-2.5 sm:px-4">
+      <div className="flex items-center gap-2 bg-muted px-3 py-2.5 sm:px-4">
         <div className="flex shrink-0 gap-1.5">
           <span className="size-2.5 rounded-full bg-border" />
           <span className="size-2.5 rounded-full bg-border" />
           <span className="size-2.5 rounded-full bg-border" />
         </div>
-        <div className="mx-auto flex max-w-[65%] items-center gap-1.5 rounded-md bg-background px-3 py-1 text-xs text-muted-foreground">
+        <div className="mx-auto flex max-w-[65%] items-center gap-1.5 rounded-md bg-card px-3 py-1 text-xs text-muted-foreground">
           <svg viewBox="0 0 24 24" className="size-3 shrink-0" fill="none" aria-hidden="true">
             <path
               d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.5 2.7 3.8 6.3 3.8 10S14.5 19.3 12 22M12 2C9.5 4.7 8.2 8.3 8.2 12s1.3 7.3 3.8 10M2.5 9h19M2.5 15h19"

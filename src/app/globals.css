@@ -2,135 +2,152 @@
 @import "tw-animate-css";
 
 /* ============================================================================
-   Traballo design system — "Confiance institutionnelle"
-   Deep azure brand · compliance green · cool neutrals · OKLCH throughout.
+   Traballo design system — « L'établi »
+   Sable en fond, cartes blanches sans bordure, bleu pour agir, bleu profond
+   pour le chantier en cours, jaune casque pour ce qui est à régler.
+   Contrastes AA vérifiés : voir tests/lib/design-tokens.test.ts
    ========================================================================== */
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
   /* Surfaces & text */
-  --background: oklch(0.994 0.002 250);
-  --foreground: oklch(0.22 0.02 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 255);
-  --muted: oklch(0.968 0.004 250);
-  --muted-foreground: oklch(0.5 0.014 255);
+  --background: #f4efe6;
+  --foreground: #1d1b18;
+  --card: #ffffff;
+  --card-foreground: #1d1b18;
+  --popover: #ffffff;
+  --popover-foreground: #1d1b18;
+  --muted: #ebe4d6;
+  --muted-foreground: #615a50;
 
-  /* Brand — deep confident azure */
-  --primary: oklch(0.47 0.132 253);
-  --primary-foreground: oklch(0.99 0.005 250);
-  --primary-strong: oklch(0.4 0.14 253);
-  --primary-subtle: oklch(0.955 0.021 253);
+  /* Blue — every action */
+  --primary: #1c46b8;
+  --primary-foreground: #ffffff;
+  --primary-strong: #132f80;
+  --primary-subtle: #dce5ff;
 
-  --secondary: oklch(0.965 0.006 250);
-  --secondary-foreground: oklch(0.28 0.03 255);
-  --accent: oklch(0.955 0.021 253);
-  --accent-foreground: oklch(0.4 0.14 253);
+  /* Deep blue — the job at hand, featured panels */
+  --deep: #132f80;
+  --deep-foreground: #ffffff;
+  --deep-muted: #d5ddf6;
 
-  /* Copper — the one warm "material" accent (marketing only: marks, quotes,
-     the trades marquee). Never used for interactive/status colour. */
-  --copper: oklch(0.62 0.13 45);
-  --copper-foreground: oklch(0.99 0.01 60);
-  --copper-subtle: oklch(0.95 0.03 55);
+  /* Helmet yellow — "to do now". A surface colour, never a text colour on light. */
+  --helmet: #ffc629;
+  --helmet-foreground: #1d1b18;
+  --helmet-subtle: #ffedb8;
+
+  --secondary: #dce5ff;
+  --secondary-foreground: #132f80;
+  --accent: #dce5ff;
+  --accent-foreground: #132f80;
 
   /* Status */
-  --success: oklch(0.56 0.115 156);
-  --success-foreground: oklch(0.99 0.01 156);
-  --success-subtle: oklch(0.95 0.035 156);
-  --warning: oklch(0.72 0.14 72);
-  --warning-foreground: oklch(0.28 0.06 72);
-  --warning-subtle: oklch(0.96 0.04 82);
-  --destructive: oklch(0.55 0.204 27);
-  --destructive-foreground: oklch(0.99 0.01 27);
+  --success: #155c2e;
+  --success-foreground: #ffffff;
+  --success-subtle: #d8eedd;
+  --warning: #ffc629;
+  --warning-foreground: #5e4300;
+  --warning-subtle: #ffedb8;
+  --destructive: #a3261b;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fbe0db;
 
   /* Lines & focus */
-  --border: oklch(0.915 0.006 255);
-  --input: oklch(0.9 0.007 255);
-  --ring: oklch(0.47 0.132 253);
+  --border: #e6ded0;
+  --input: #988c75;
+  --ring: #1c46b8;
 
   /* Charts */
-  --chart-1: oklch(0.47 0.132 253);
-  --chart-2: oklch(0.56 0.115 156);
-  --chart-3: oklch(0.72 0.14 72);
-  --chart-4: oklch(0.58 0.13 300);
-  --chart-5: oklch(0.6 0.11 200);
+  --chart-1: #1c46b8;
+  --chart-2: #155c2e;
+  --chart-3: #c98a00;
+  --chart-4: #7a4fb5;
+  --chart-5: #0f7f8c;
 
-  /* Sidebar (dashboard) */
-  --sidebar: oklch(0.985 0.004 255);
-  --sidebar-foreground: oklch(0.3 0.02 255);
-  --sidebar-primary: oklch(0.47 0.132 253);
-  --sidebar-primary-foreground: oklch(0.99 0.005 250);
-  --sidebar-accent: oklch(0.955 0.021 253);
-  --sidebar-accent-foreground: oklch(0.4 0.14 253);
-  --sidebar-border: oklch(0.915 0.006 255);
-  --sidebar-ring: oklch(0.47 0.132 253);
+  /* Sidebar (dashboard, admin) */
+  --sidebar: #f4efe6;
+  --sidebar-foreground: #1d1b18;
+  --sidebar-primary: #1c46b8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e1d2;
+  --sidebar-accent-foreground: #1d1b18;
+  --sidebar-border: #e6ded0;
+  --sidebar-ring: #1c46b8;
 
-  /* Elevation — cool blue-black, low opacity */
-  --shadow-color: 232 40% 18%;
-  --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.05);
-  --shadow-sm: 0 1px 3px 0 hsl(var(--shadow-color) / 0.08), 0 1px 2px -1px hsl(var(--shadow-color) / 0.08);
-  --shadow-md: 0 4px 12px -2px hsl(var(--shadow-color) / 0.1), 0 2px 6px -2px hsl(var(--shadow-color) / 0.07);
-  --shadow-lg: 0 12px 32px -8px hsl(var(--shadow-color) / 0.14), 0 4px 12px -4px hsl(var(--shadow-color) / 0.08);
-  --shadow-xl: 0 24px 56px -12px hsl(var(--shadow-color) / 0.18);
+  /* Elevation — warm and rare: floating layers only */
+  --shadow-color: 36 30% 15%;
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.06);
+  --shadow-md: 0 4px 14px -4px hsl(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 14px 36px -10px hsl(var(--shadow-color) / 0.18);
+  --shadow-xl: 0 24px 56px -14px hsl(var(--shadow-color) / 0.24);
 }
 
 .dark {
-  --background: oklch(0.18 0.021 258);
-  --foreground: oklch(0.95 0.008 250);
-  --card: oklch(0.216 0.022 258);
-  --card-foreground: oklch(0.95 0.008 250);
-  --popover: oklch(0.216 0.022 258);
-  --popover-foreground: oklch(0.95 0.008 250);
-  --muted: oklch(0.256 0.02 258);
-  --muted-foreground: oklch(0.68 0.014 255);
+  --background: #181613;
+  --foreground: #f4efe6;
+  --card: #25221d;
+  --card-foreground: #f4efe6;
+  --popover: #2b2822;
+  --popover-foreground: #f4efe6;
+  --muted: #332f28;
+  --muted-foreground: #b8afa0;
 
-  --primary: oklch(0.63 0.14 253);
-  --primary-foreground: oklch(0.16 0.03 258);
-  --primary-strong: oklch(0.71 0.13 253);
-  --primary-subtle: oklch(0.28 0.05 255);
+  --primary: #8fabff;
+  --primary-foreground: #0d1c4a;
+  --primary-strong: #b3c6ff;
+  --primary-subtle: #24315c;
 
-  --secondary: oklch(0.27 0.02 258);
-  --secondary-foreground: oklch(0.92 0.01 250);
-  --accent: oklch(0.3 0.045 255);
-  --accent-foreground: oklch(0.9 0.03 253);
+  --deep: #1b3a94;
+  --deep-foreground: #ffffff;
+  --deep-muted: #d5ddf6;
 
-  --copper: oklch(0.68 0.12 50);
-  --copper-foreground: oklch(0.16 0.03 258);
-  --copper-subtle: oklch(0.32 0.05 50);
+  --helmet: #ffc629;
+  --helmet-foreground: #1d1b18;
+  --helmet-subtle: #4a3a0c;
 
-  --success: oklch(0.66 0.12 157);
-  --success-foreground: oklch(0.16 0.03 258);
-  --success-subtle: oklch(0.29 0.05 157);
-  --warning: oklch(0.78 0.14 74);
-  --warning-foreground: oklch(0.2 0.04 74);
-  --warning-subtle: oklch(0.32 0.06 74);
-  --destructive: oklch(0.66 0.19 25);
-  --destructive-foreground: oklch(0.16 0.03 258);
+  --secondary: #24315c;
+  --secondary-foreground: #d5ddf6;
+  --accent: #24315c;
+  --accent-foreground: #d5ddf6;
 
-  --border: oklch(0.3 0.018 258);
-  --input: oklch(0.34 0.02 258);
-  --ring: oklch(0.63 0.14 253);
+  --success: #8fd6a4;
+  --success-foreground: #0d2a16;
+  --success-subtle: #1d3d28;
+  --warning: #ffc629;
+  --warning-foreground: #ffdf85;
+  --warning-subtle: #4a3a0c;
+  --destructive: #ff9d90;
+  --destructive-foreground: #3a0d08;
+  --destructive-subtle: #4d211b;
 
-  --sidebar: oklch(0.2 0.022 258);
-  --sidebar-foreground: oklch(0.88 0.01 250);
-  --sidebar-primary: oklch(0.63 0.14 253);
-  --sidebar-primary-foreground: oklch(0.16 0.03 258);
-  --sidebar-accent: oklch(0.3 0.045 255);
-  --sidebar-accent-foreground: oklch(0.9 0.03 253);
-  --sidebar-border: oklch(0.3 0.018 258);
-  --sidebar-ring: oklch(0.63 0.14 253);
+  --border: #3a352d;
+  --input: #7d7464;
+  --ring: #8fabff;
 
-  --shadow-color: 232 60% 4%;
-  --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.3);
-  --shadow-sm: 0 1px 3px 0 hsl(var(--shadow-color) / 0.4), 0 1px 2px -1px hsl(var(--shadow-color) / 0.4);
-  --shadow-md: 0 4px 12px -2px hsl(var(--shadow-color) / 0.45), 0 2px 6px -2px hsl(var(--shadow-color) / 0.4);
-  --shadow-lg: 0 12px 32px -8px hsl(var(--shadow-color) / 0.5), 0 4px 12px -4px hsl(var(--shadow-color) / 0.4);
-  --shadow-xl: 0 24px 56px -12px hsl(var(--shadow-color) / 0.6);
+  --chart-1: #8fabff;
+  --chart-2: #8fd6a4;
+  --chart-3: #ffc629;
+  --chart-4: #c5a3f0;
+  --chart-5: #6fcfda;
+
+  --sidebar: #181613;
+  --sidebar-foreground: #f4efe6;
+  --sidebar-primary: #8fabff;
+  --sidebar-primary-foreground: #0d1c4a;
+  --sidebar-accent: #2b2822;
+  --sidebar-accent-foreground: #f4efe6;
+  --sidebar-border: #3a352d;
+  --sidebar-ring: #8fabff;
+
+  --shadow-color: 36 40% 3%;
+  --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.4);
+  --shadow-md: 0 4px 14px -4px hsl(var(--shadow-color) / 0.5);
+  --shadow-lg: 0 14px 36px -10px hsl(var(--shadow-color) / 0.6);
+  --shadow-xl: 0 24px 56px -14px hsl(var(--shadow-color) / 0.7);
 }
 
 @theme inline {
@@ -150,9 +167,12 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-copper: var(--copper);
-  --color-copper-foreground: var(--copper-foreground);
-  --color-copper-subtle: var(--copper-subtle);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
+  --color-helmet: var(--helmet);
+  --color-helmet-foreground: var(--helmet-foreground);
+  --color-helmet-subtle: var(--helmet-subtle);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-success-subtle: var(--success-subtle);
@@ -161,6 +181,7 @@
   --color-warning-subtle: var(--warning-subtle);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -178,15 +199,20 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-gabarito), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Read outdoors, at arm's length: small text sits one notch above Tailwind's. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
 
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);
@@ -207,12 +233,11 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight text-balance;
+    @apply font-display tracking-[-0.015em] text-balance;
   }
 
   ::selection {
@@ -243,140 +268,33 @@
   .container-page {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
+  /* Site Traballo : titres de section */
+  .title-xl {
+    @apply font-display text-[clamp(2.5rem,5.3vw,4.375rem)] font-extrabold leading-none tracking-[-0.02em];
+  }
+  .title-lg {
+    @apply font-display text-[clamp(2rem,3.8vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.015em];
+  }
   .container-prose {
     @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
   }
-  /* Subtle institutional dotted/grid backdrop */
-  .bg-grid {
-    background-image: radial-gradient(
-      color-mix(in oklch, var(--foreground) 8%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 28px 28px;
-  }
-
-  /* Technical-drawing grid — fine lines + a coarser 5x rule, like graph
-     paper on a drafting table. The signature "blueprint" backdrop. */
-  .bg-blueprint {
-    background-image:
-      linear-gradient(color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(color-mix(in oklch, var(--foreground) 10%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklch, var(--foreground) 10%, transparent) 1px, transparent 1px);
-    background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
-    background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
-  }
-
-  /* Film-grain overlay — apply on an absolutely-positioned sibling/pseudo,
-     control intensity with opacity on the element itself. */
-  .bg-grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
-  }
-
-  /* Layered, brand-tinted glow — for hero cards and hovered surfaces. */
-  .shadow-glow {
-    box-shadow:
-      0 1px 2px color-mix(in oklch, var(--foreground) 6%, transparent),
-      0 12px 32px -8px color-mix(in oklch, var(--primary) 28%, transparent),
-      0 4px 12px -4px color-mix(in oklch, var(--foreground) 10%, transparent);
-  }
-
-  /* A quieter .shadow-glow — same three layers, for a hover halo on
-     surfaces that shouldn't compete with a fully-featured card. */
-  .shadow-glow-soft {
-    box-shadow:
-      0 1px 2px color-mix(in oklch, var(--foreground) 6%, transparent),
-      0 16px 36px -12px color-mix(in oklch, var(--primary) 20%, transparent),
-      0 4px 12px -4px color-mix(in oklch, var(--foreground) 8%, transparent);
-  }
-
-  /* Deeper .shadow-glow — same three layers, so it transitions smoothly as
-     a hover target (e.g. `shadow-glow hover:shadow-glow-lg`). */
-  .shadow-glow-lg {
-    box-shadow:
-      0 2px 4px color-mix(in oklch, var(--foreground) 8%, transparent),
-      0 26px 60px -10px color-mix(in oklch, var(--primary) 42%, transparent),
-      0 8px 22px -6px color-mix(in oklch, var(--foreground) 14%, transparent);
-  }
-
-  /* Copper-tinted counterparts of .shadow-glow / .shadow-glow-lg, for a
-     surface themed around the copper accent instead of the brand blue. */
-  .shadow-glow-copper {
-    box-shadow:
-      0 1px 2px color-mix(in oklch, var(--foreground) 6%, transparent),
-      0 12px 32px -8px color-mix(in oklch, var(--copper) 32%, transparent),
-      0 4px 12px -4px color-mix(in oklch, var(--foreground) 10%, transparent);
-  }
-  .shadow-glow-copper-lg {
-    box-shadow:
-      0 2px 4px color-mix(in oklch, var(--foreground) 8%, transparent),
-      0 26px 60px -10px color-mix(in oklch, var(--copper) 46%, transparent),
-      0 8px 22px -6px color-mix(in oklch, var(--foreground) 14%, transparent);
-  }
-
-  /* Soft drop shadow under large price numerals, for depth/pop off the
-     card surface — no color bloom, just lift. */
-  .text-shadow-price {
-    text-shadow: 0 2px 8px color-mix(in oklch, var(--foreground) 22%, transparent);
-  }
-
-  /* Consistent card hover across marketing: lift + shadow + brand-tinted
-     border. Pair with a border + bg-card surface. */
+  /* Consistent card hover across marketing: a small lift, a soft shadow. */
   .hover-lift {
     transition:
       transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.2s ease;
+      box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .hover-lift:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
     box-shadow: var(--shadow-lg);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hover-lift {
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: box-shadow 0.2s ease;
     }
     .hover-lift:hover {
       transform: none;
     }
-  }
-
-  .animate-marquee {
-    animation: marquee 32s linear infinite;
-  }
-  .animate-marquee-slow {
-    animation: marquee 55s linear infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee,
-    .animate-marquee-slow {
-      animation: none;
-    }
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(3%, -4%) scale(1.06);
-  }
-  66% {
-    transform: translate(-3%, 3%) scale(0.98);
   }
 }
