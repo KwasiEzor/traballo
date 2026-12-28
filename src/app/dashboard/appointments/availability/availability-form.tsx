@@ -61,9 +61,9 @@ export function AvailabilityForm({
       {slots.map((s, i) => (
         <div
           key={i}
-          className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3"
+          className="flex flex-wrap items-center gap-3 rounded-lg bg-muted/50 p-3"
         >
-          <div className="flex w-32 items-center gap-3">
+          <div className="flex w-36 items-center gap-3">
             <Switch
               checked={s.enabled}
               onCheckedChange={(v) => update(i, { enabled: v })}

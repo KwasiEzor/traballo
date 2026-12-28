@@ -1,7 +1,6 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { signOutAction } from "@/app/dashboard/actions";
 import { initials } from "@/components/dashboard/initials";
 
@@ -18,7 +17,6 @@ export function SidebarUser({ name, plan }: { name: string; plan: string }) {
         <p className="truncate font-semibold text-sidebar-foreground">{name}</p>
         <p className="text-sm capitalize text-muted-foreground">Plan {plan}</p>
       </div>
-      <ThemeToggle className="-mx-1 hover:bg-sidebar-accent" />
       <form action={signOutAction}>
         <button
           type="submit"

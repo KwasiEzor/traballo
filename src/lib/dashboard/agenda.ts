@@ -25,7 +25,7 @@ export function parseWeek(value: string | undefined, today: string): string {
 /** « 9 h », « 13 h 30 ». */
 export function hourLabel(d: Date): string {
   const [h, m] = parisTime(d).split(":");
-  return m === "00" ? `${Number(h)} h` : `${Number(h)} h ${m}`;
+  return m === "00" ? `${Number(h)}\u00a0h` : `${Number(h)}\u00a0h\u00a0${m}`;
 }
 
 export const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

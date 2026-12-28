@@ -28,8 +28,8 @@ describe("agenda helpers", () => {
   });
 
   it("writes hours the French way, in Paris time", () => {
-    expect(hourLabel(at("2027-01-12", "09:00"))).toBe("9 h");
-    expect(hourLabel(at("2027-07-12", "13:05"))).toBe("13 h 05");
+    expect(hourLabel(at("2027-01-12", "09:00"))).toBe("9\u00a0h");
+    expect(hourLabel(at("2027-07-12", "13:05"))).toBe("13\u00a0h\u00a005");
   });
 
   it("names today and tomorrow", () => {

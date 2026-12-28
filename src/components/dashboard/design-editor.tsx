@@ -121,7 +121,7 @@ export function DesignEditor({
       {/* -------------------------- templates -------------------------- */}
       <Card>
         <CardHeader>
-          <CardTitle>Template</CardTitle>
+          <CardTitle>Modèle</CardTitle>
           <CardDescription>La mise en page générale de votre site.</CardDescription>
         </CardHeader>
         <CardContent>

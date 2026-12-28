@@ -7,7 +7,13 @@ import {
   type DashboardSummary,
   type HomeAppointment,
 } from "@/lib/dashboard/queries";
-import { capitalize, dayLabel, hourLabel, mapsUrl, telHref } from "@/lib/dashboard/agenda";
+import {
+  capitalize,
+  dayLabel,
+  hourLabel,
+  mapsUrl,
+  telHref,
+} from "@/lib/dashboard/agenda";
 import { daysOverdue } from "@/lib/invoices/reminders";
 import { timeAgo } from "@/lib/notifications/present";
 import { parisDate } from "@/lib/time";
@@ -26,8 +32,6 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
-/** « de février », « d'avril ». */
-const ofMonth = (month: string) => (/^[aeiouhéâ]/i.test(month) ? `d'${month}` : `de ${month}`);
 
 export default async function DashboardHome({
   searchParams,
@@ -44,14 +48,20 @@ export default async function DashboardHome({
   const [next, ...later] = s.upcoming;
   const month = formatDate(s.today, { month: "long" });
   const jobs =
-    s.jobsToday === 0 ? "rien de prévu à l'agenda" : `${s.jobsToday} rendez-vous`;
+    s.jobsToday === 0
+      ? "rien de prévu à l'agenda"
+      : `${s.jobsToday} rendez-vous`;
 
   return (
     <>
       <PageHeader
         title={firstName ? `Bonjour ${firstName}` : "Bonjour"}
         description={`${capitalize(
-          formatDate(s.today, { weekday: "long", day: "numeric", month: "long" })
+          formatDate(s.today, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          }),
         )}, ${jobs}`}
         actions={
           <Button asChild>
@@ -67,12 +77,16 @@ export default async function DashboardHome({
           className="mb-5"
           title="Votre atelier est ouvert"
           actions={
-            <Button asChild className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85">
+            <Button
+              asChild
+              className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85"
+            >
               <Link href="/dashboard/site">Voir mon site</Link>
             </Button>
           }
         >
-          Votre site attend votre accord. Relisez-le, puis publiez-le quand il vous plaît.
+          Votre site attend votre accord. Relisez-le, puis publiez-le quand il
+          vous plaît.
         </NoticeBand>
       )}
 
@@ -97,9 +111,13 @@ export default async function DashboardHome({
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
-          label={`Encaissé au mois ${ofMonth(month)}`}
+          label={`Encaissé en ${month}`}
           value={formatEUR(s.paidThisMonth)}
-          hint={s.paidCount > 0 ? plural(s.paidCount, "facture") : "aucune facture réglée"}
+          hint={
+            s.paidCount > 0
+              ? plural(s.paidCount, "facture")
+              : "aucune facture réglée"
+          }
         />
         <StatCard
           label="Encore à recevoir"
@@ -116,7 +134,7 @@ export default async function DashboardHome({
         <StatCard
           label="Demandes du site"
           value={s.leadsThisMonth}
-          hint={`au mois ${ofMonth(month)}`}
+          hint={`en ${month}`}
         />
       </div>
 
@@ -146,7 +164,10 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
       </div>
       <div>
         <h2 className="text-[1.75rem] font-bold leading-tight sm:text-4xl">
-          <Link href={`/dashboard/appointments/${job.id}`} className="hover:underline">
+          <Link
+            href={`/dashboard/appointments/${job.id}`}
+            className="hover:underline"
+          >
             {job.title}
           </Link>
         </h2>
@@ -154,22 +175,36 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         {route && (
-          <Button asChild size="lg" className="bg-white text-[#132f80] hover:bg-white/90">
+          <Button
+            asChild
+            size="lg"
+            className="bg-white text-[#132f80] hover:bg-white/90"
+          >
             <a href={route} target="_blank" rel="noopener noreferrer">
               <MapPin className="size-5" /> Itinéraire
             </a>
           </Button>
         )}
         {call && (
-          <Button asChild size="lg" className="bg-white/15 text-white hover:bg-white/25">
+          <Button
+            asChild
+            size="lg"
+            className="bg-white/15 text-white hover:bg-white/25"
+          >
             <a href={call}>
               <Phone className="size-5" /> Appeler
             </a>
           </Button>
         )}
         {!route && !call && (
-          <Button asChild size="lg" className="bg-white/15 text-white hover:bg-white/25">
-            <Link href={`/dashboard/appointments/${job.id}`}>Voir le rendez-vous</Link>
+          <Button
+            asChild
+            size="lg"
+            className="bg-white/15 text-white hover:bg-white/25"
+          >
+            <Link href={`/dashboard/appointments/${job.id}`}>
+              Voir le rendez-vous
+            </Link>
           </Button>
         )}
       </div>
@@ -181,9 +216,12 @@ function NoJob() {
   return (
     <section className="flex flex-1 flex-col items-start justify-center gap-4 rounded-2xl bg-deep p-7 text-deep-foreground">
       <div>
-        <h2 className="text-[1.75rem] font-bold leading-tight">Aucun rendez-vous à venir</h2>
+        <h2 className="text-[1.75rem] font-bold leading-tight">
+          Aucun rendez-vous à venir
+        </h2>
         <p className="mt-2 text-[17px] text-deep-muted">
-          Planifiez le prochain : l&apos;adresse et le numéro du client seront ici, prêts à servir.
+          Planifiez le prochain : l&apos;adresse et le numéro du client seront
+          ici, prêts à servir.
         </p>
       </div>
       <Button asChild variant="helmet" size="lg">
@@ -206,8 +244,9 @@ function LaterJob({ job, today }: { job: HomeAppointment; today: string }) {
       <span className="min-w-0">
         <span className="block text-[17px] font-semibold">{job.title}</span>
         <span className="block text-[15px] text-muted-foreground">
-          {[day !== today && dayLabel(day, today), job.clientName].filter(Boolean).join(", ") ||
-            "Sans client"}
+          {[day !== today && dayLabel(day, today), job.clientName]
+            .filter(Boolean)
+            .join(", ") || "Sans client"}
         </span>
       </span>
     </Link>
@@ -230,7 +269,9 @@ function TodoRow({
   return (
     <li className="flex items-center justify-between gap-4 py-4">
       <Link href={href} className="min-w-0 hover:underline">
-        <span className="block truncate text-[17px] font-semibold">{title}</span>
+        <span className="block truncate text-[17px] font-semibold">
+          {title}
+        </span>
         <span
           className={`block text-[15px] ${alert ? "text-destructive" : "text-muted-foreground"}`}
         >
@@ -244,7 +285,9 @@ function TodoRow({
 
 function Todo({ summary: s }: { summary: DashboardSummary }) {
   const count =
-    s.overdueInvoices.length + s.unreadLeads.length + s.pendingAppointments.length;
+    s.overdueInvoices.length +
+    s.unreadLeads.length +
+    s.pendingAppointments.length;
   const now = new Date();
 
   return (
@@ -300,7 +343,12 @@ function Todo({ summary: s }: { summary: DashboardSummary }) {
               detail={`${dayLabel(parisDate(a.startTime), s.today)} à ${hourLabel(a.startTime)}`}
               href={`/dashboard/appointments/${a.id}`}
             >
-              <SetAppointmentButton id={a.id} to="confirmed" variant="secondary" size="sm" />
+              <SetAppointmentButton
+                id={a.id}
+                to="confirmed"
+                variant="secondary"
+                size="sm"
+              />
             </TodoRow>
           ))}
         </ul>

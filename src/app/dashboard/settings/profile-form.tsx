@@ -119,7 +119,7 @@ export function ProfileForm({ profile }: { profile?: ArtisanProfile }) {
           </p>
         )}
         {located === "no" && (
-          <p className="flex items-center gap-1.5 text-xs font-medium text-warning">
+          <p className="flex items-center gap-1.5 text-sm font-medium text-warning-foreground">
             <MapPinOff className="size-3.5" />
             Adresse non localisée — la carte du site ne s&apos;affichera pas tant
             qu&apos;elle n&apos;est pas reconnue.

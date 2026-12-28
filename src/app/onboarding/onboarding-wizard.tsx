@@ -28,7 +28,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertContent, AlertDescription } from "@/components/ui/alert";
 import { Mascot } from "@/components/shared/mascot";
-import { TRADES, BRAND_COLORS, tradeLabel, type TradeValue } from "@/lib/artisan/trades";
+import {
+  TRADES,
+  BRAND_COLORS,
+  tradeLabel,
+  type TradeValue,
+} from "@/lib/artisan/trades";
 import { completeOnboarding, type OnboardingState } from "./actions";
 
 const STEPS = [
@@ -89,7 +94,9 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
     setForm((f) => ({ ...f, [k]: v }));
 
   const canNext =
-    (step === 0 && form.ownerName.trim().length > 1 && form.serviceArea.trim().length > 1) ||
+    (step === 0 &&
+      form.ownerName.trim().length > 1 &&
+      form.serviceArea.trim().length > 1) ||
     (step === 1 && form.phone.trim().length > 5) ||
     step === 2;
 
@@ -105,7 +112,7 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
             key={s.title}
             className={cn(
               "h-2 flex-1 rounded-full transition-colors",
-              i <= step ? "bg-primary" : "bg-foreground/15"
+              i <= step ? "bg-primary" : "bg-foreground/15",
             )}
           />
         ))}
@@ -148,7 +155,10 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
 
         {step === 0 && (
           <div className="space-y-6">
-            <Field label="Votre nom et prénom" error={state.fieldErrors?.ownerName}>
+            <Field
+              label="Votre nom et prénom"
+              error={state.fieldErrors?.ownerName}
+            >
               <Input
                 value={form.ownerName}
                 onChange={(e) => set("ownerName", e.target.value)}
@@ -159,29 +169,34 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
             <fieldset>
               <legend className="mb-2 font-semibold">Votre métier</legend>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {TRADES.slice(0, allTrades ? undefined : COMMON_TRADES).map((t) => {
-                  const Icon = TRADE_ICONS[t.value];
-                  const active = form.tradeType === t.value;
-                  return (
-                    <button
-                      key={t.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => set("tradeType", t.value)}
-                      className={cn(
-                        "flex min-h-28 flex-col justify-between gap-3 rounded-2xl p-4 text-left font-semibold leading-tight transition-colors",
-                        active
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-card hover:bg-primary-subtle"
-                      )}
-                    >
-                      <Icon
-                        className={cn("size-7", active ? "text-current" : "text-primary")}
-                      />
-                      {t.label}
-                    </button>
-                  );
-                })}
+                {TRADES.slice(0, allTrades ? undefined : COMMON_TRADES).map(
+                  (t) => {
+                    const Icon = TRADE_ICONS[t.value];
+                    const active = form.tradeType === t.value;
+                    return (
+                      <button
+                        key={t.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => set("tradeType", t.value)}
+                        className={cn(
+                          "flex min-h-28 flex-col justify-between gap-3 rounded-2xl p-4 text-left font-semibold leading-tight transition-colors",
+                          active
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-card hover:bg-primary-subtle",
+                        )}
+                      >
+                        <Icon
+                          className={cn(
+                            "size-7",
+                            active ? "text-current" : "text-primary",
+                          )}
+                        />
+                        {t.label}
+                      </button>
+                    );
+                  },
+                )}
               </div>
               {!allTrades && (
                 <button
@@ -218,7 +233,10 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
                 autoFocus
               />
             </Field>
-            <Field label="Numéro WhatsApp" hint="Facultatif, pour le bouton de contact du site.">
+            <Field
+              label="Numéro WhatsApp"
+              hint="Facultatif, pour le bouton de contact du site."
+            >
               <Input
                 type="tel"
                 value={form.whatsappNumber}
@@ -253,7 +271,7 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
                       "relative aspect-square rounded-full border-4 border-card outline-3 transition-transform hover:scale-105",
                       form.primaryColor === c.value
                         ? "outline-foreground"
-                        : "outline-transparent"
+                        : "outline-transparent",
                     )}
                     style={{ backgroundColor: c.value }}
                     aria-label={c.name}
@@ -292,7 +310,9 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
             <Row k="Métier" v={tradeLabel(form.tradeType)} />
             <Row k="Zone" v={form.serviceArea || "—"} />
             <Row k="Téléphone" v={form.phone || "—"} />
-            {form.whatsappNumber && <Row k="WhatsApp" v={form.whatsappNumber} />}
+            {form.whatsappNumber && (
+              <Row k="WhatsApp" v={form.whatsappNumber} />
+            )}
             <Row
               k="Couleur"
               v={
@@ -366,7 +386,9 @@ function Field({
         <span className="mb-2 block">{label}</span>
         {children}
       </Label>
-      {hint && !error && <p className="text-[15px] text-muted-foreground">{hint}</p>}
+      {hint && !error && (
+        <p className="text-[15px] text-muted-foreground">{hint}</p>
+      )}
       {error && <p className="text-[15px] text-destructive">{error}</p>}
     </div>
   );

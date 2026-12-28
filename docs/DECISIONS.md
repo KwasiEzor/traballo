@@ -115,3 +115,12 @@ Turnstile + rate limit en mémoire (par instance, best effort) + honeypot + **pl
 - **Le client n'est prévenu que pour un RDV à venir** : confirmer ou annuler un RDV passé ne déclenche aucun e-mail.
 - **`.ics` sur la confirmation et l'annulation seulement** (METHOD:PUBLISH / CANCEL, même UID `<id>@traballo.pro`) ; le rappel J-1 n'en a pas besoin. Lieu = adresse du client (l'artisan se déplace).
 - **Vitest en `TZ=UTC`** : les tests reproduisent le fuseau des serveurs ; le bug d'heure des RDV passait inaperçu sur un poste à Paris.
+
+## 2026-12-28 — Refonte visuelle « L'établi »
+
+- **Direction** choisie par Kwasi parmi trois : fond papier, bleu de travail, jaune casque, grands boutons, mascotte. Tokens dans `src/app/globals.css`, contrastes vérifiés par `tests/lib/design-tokens.test.ts`.
+- **L'accueil répond à « que dois-je faire maintenant ? »** : chantier en cours ou suivant (itinéraire, appel), puis ce qui attend une réponse. Les chiffres passent en dernier.
+- **Agenda à la semaine** (`?semaine=YYYY-MM-DD`), week-end affiché seulement s'il y a du travail ; liste par jour sur mobile.
+- **Mobile** : barre du bas avec « + » central, menu complet en tiroir.
+- **Témoignages conservés** pendant la bêta (décision de Kwasi). **Factur-X / PEPPOL en suspens** : le badge est retiré de la page facture.
+- Développer sur un Postgres local : `src/lib/db/index.ts` envoie `connect_timeout` comme paramètre serveur, que Neon ignore et qu'un Postgres standard refuse.

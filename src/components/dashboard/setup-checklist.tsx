@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
 import type { SetupStep } from "@/lib/dashboard/chrome";
-import { cn } from "@/lib/utils";
 
 /**
- * Onboarding nudge shown in the sidebar until every step is done. Plain
+ * Onboarding nudge shown in the sidebar until every step is done. Only what
+ * is left to do is listed, so the card stays short. Plain
  * component so it works in the server aside and the client mobile drawer.
  */
 export function SetupChecklist({
@@ -39,29 +38,18 @@ export function SetupChecklist({
       </div>
 
       <ul className="mt-2">
-        {steps.map((s) => (
+        {steps.filter((s) => !s.done).map((s) => (
           <li key={s.key}>
             <Link
               href={s.href}
               onClick={onNavigate}
-              className={cn(
-                "flex items-center gap-2 rounded-md min-h-10 px-1 py-1.5 text-[15px] leading-tight transition-colors",
-                s.done
-                  ? "text-muted-foreground"
-                  : "text-foreground hover:bg-sidebar-accent/50"
-              )}
+              className="flex min-h-10 items-center gap-2 rounded-md px-1 py-1.5 text-[15px] leading-tight text-foreground transition-colors hover:bg-sidebar-accent/50"
             >
               <span
-                className={cn(
-                  "grid size-5 shrink-0 place-items-center rounded-full border",
-                  s.done
-                    ? "border-sidebar-primary bg-sidebar-primary text-sidebar-primary-foreground"
-                    : "border-input"
-                )}
-              >
-                {s.done && <Check className="size-3" strokeWidth={3} />}
-              </span>
-              <span className={cn(s.done && "line-through")}>{s.label}</span>
+                aria-hidden="true"
+                className="size-5 shrink-0 rounded-full border-2 border-input"
+              />
+              {s.label}
             </Link>
           </li>
         ))}

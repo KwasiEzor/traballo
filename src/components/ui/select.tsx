@@ -17,7 +17,7 @@ function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex h-13 w-full items-center justify-between gap-2 rounded-lg border border-input bg-card px-4 py-2 text-base outline-none transition-[color,box-shadow]",
+        "flex h-13 w-full items-center justify-between gap-2 rounded-lg border border-input bg-card px-4 py-2 text-left text-base outline-none transition-[color,box-shadow]",
         "data-[placeholder]:text-muted-foreground/70",
         "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
         "disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
