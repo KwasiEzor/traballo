@@ -27,11 +27,7 @@ export default async function EditClientPage({
     <>
       <PageHeader
         title={`Modifier ${client.name}`}
-        breadcrumb={[
-          { label: "Clients", href: "/dashboard/clients" },
-          { label: client.name, href: `/dashboard/clients/${client.id}` },
-          { label: "Modifier" },
-        ]}
+        back={{ label: "Clients", href: "/dashboard/clients" }}
       />
       <Card className="max-w-2xl">
         <CardContent className="pt-6">

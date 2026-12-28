@@ -35,17 +35,17 @@ export default async function SitePage() {
     <>
       <PageHeader
         title="Mon site"
-        description="Personnalisez votre vitrine publique."
+        description="Ce que vos clients voient quand ils vous cherchent."
       />
-      <div className="mb-8">
+      <div className="mb-6">
         <PublishCard
           slug={tenant?.slug ?? "mon-site"}
           rootDomain={rootDomain}
           initialPublished={site?.isPublished ?? false}
         />
       </div>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-8">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-6">
           <DesignEditor config={config} isPaid={isPremiumPlan(plan)} />
           <SiteEditor
             site={site ?? undefined}
@@ -55,7 +55,7 @@ export default async function SitePage() {
           />
         </div>
         <div className="min-w-0 self-start lg:sticky lg:top-6">
-          <div className="mb-2 text-sm font-medium text-foreground">Aperçu</div>
+          <h2 className="mb-3 text-[1.375rem] font-bold">Aperçu</h2>
           <SitePreviewFrame previewUrl="/site-preview" />
         </div>
       </div>

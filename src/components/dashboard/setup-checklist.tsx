@@ -21,42 +21,42 @@ export function SetupChecklist({
   const pct = Math.round((doneCount / total) * 100);
 
   return (
-    <div className="rounded-xl border border-sidebar-border bg-sidebar-accent/30 p-3">
+    <div className="rounded-2xl bg-card p-4">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold text-sidebar-foreground">
-          Finalisez votre configuration
+        <p className="font-semibold text-foreground">
+          Pour bien démarrer
         </p>
-        <span className="text-[11px] font-medium text-sidebar-foreground/55">
+        <span className="text-sm font-medium text-muted-foreground">
           {doneCount}/{total}
         </span>
       </div>
 
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sidebar-border">
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-sidebar-border">
         <div
           className="h-full rounded-full bg-sidebar-primary transition-[width] duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>
 
-      <ul className="mt-3 space-y-1">
+      <ul className="mt-2">
         {steps.map((s) => (
           <li key={s.key}>
             <Link
               href={s.href}
               onClick={onNavigate}
               className={cn(
-                "flex items-center gap-2 rounded-md px-1.5 py-1 text-xs transition-colors",
+                "flex items-center gap-2 rounded-md min-h-10 px-1 py-1.5 text-[15px] leading-tight transition-colors",
                 s.done
-                  ? "text-sidebar-foreground/45"
-                  : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50"
+                  ? "text-muted-foreground"
+                  : "text-foreground hover:bg-sidebar-accent/50"
               )}
             >
               <span
                 className={cn(
-                  "grid size-4 shrink-0 place-items-center rounded-full border",
+                  "grid size-5 shrink-0 place-items-center rounded-full border",
                   s.done
                     ? "border-sidebar-primary bg-sidebar-primary text-sidebar-primary-foreground"
-                    : "border-sidebar-foreground/30"
+                    : "border-input"
                 )}
               >
                 {s.done && <Check className="size-3" strokeWidth={3} />}

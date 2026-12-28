@@ -1,151 +1,202 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus, CalendarDays, CalendarClock, Settings2 } from "lucide-react";
-import { eq } from "drizzle-orm";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { and, asc, eq, gte, lt } from "drizzle-orm";
 import { requireAuth } from "@/lib/auth";
 import { withTenant } from "@/lib/db/tenant";
-import { appointments as apptTable } from "@/db/schema";
+import { appointments as apptTable, clients } from "@/db/schema";
+import { dayLabel, hourLabel, mondayOf, parseWeek } from "@/lib/dashboard/agenda";
+import { addDays, parisDate, parisDayBounds } from "@/lib/time";
 import { formatDate } from "@/lib/utils";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { EmptyState } from "@/components/dashboard/empty-state";
-import { AppointmentStatusBadge } from "@/components/dashboard/status-badge";
+import { NoticeBand } from "@/components/dashboard/notice-band";
+import {
+  CancelAppointmentButton,
+  SetAppointmentButton,
+} from "@/components/dashboard/quick-actions";
+import { WeekGrid, WeekList } from "@/components/dashboard/week-grid";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { AppointmentNoticeToast } from "./appointment-notice-toast";
 
+export const metadata: Metadata = { title: "Agenda" };
 export const dynamic = "force-dynamic";
+
+const PATH = "/dashboard/appointments";
 
 export default async function AppointmentsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ confirmation?: string }>;
+  searchParams: Promise<{ confirmation?: string; semaine?: string }>;
 }) {
   const { tenantId } = await requireAuth();
-  const { confirmation } = await searchParams;
-  const rows = await withTenant(tenantId, (tx) =>
-    tx.query.appointments.findMany({
-      where: eq(apptTable.tenantId, tenantId),
-      orderBy: (a, { asc }) => [asc(a.startTime)],
-      with: { client: { columns: { name: true } } },
-    })
+  const { confirmation, semaine } = await searchParams;
+
+  const now = new Date();
+  const today = parisDate(now);
+  const monday = parseWeek(semaine, today);
+  const nextMonday = addDays(monday, 7);
+  const isCurrent = monday === mondayOf(today);
+
+  const columns = {
+    id: apptTable.id,
+    title: apptTable.title,
+    startTime: apptTable.startTime,
+    endTime: apptTable.endTime,
+    status: apptTable.status,
+    clientName: clients.name,
+  };
+  const clientJoin = and(
+    eq(clients.id, apptTable.clientId),
+    eq(clients.tenantId, tenantId)
   );
 
-  const now = Date.now();
-  const upcoming = rows.filter((a) => a.startTime.getTime() >= now);
-  const past = rows
-    .filter((a) => a.startTime.getTime() < now)
-    .reverse();
+  const { week, pending, next } = await withTenant(tenantId, async (tx) => ({
+    week: await tx
+      .select(columns)
+      .from(apptTable)
+      .leftJoin(clients, clientJoin)
+      .where(
+        and(
+          eq(apptTable.tenantId, tenantId),
+          gte(apptTable.startTime, parisDayBounds(monday).start),
+          lt(apptTable.startTime, parisDayBounds(nextMonday).start)
+        )
+      )
+      .orderBy(asc(apptTable.startTime)),
+    // Whatever the week shown: a client is waiting for an answer.
+    pending: await tx
+      .select(columns)
+      .from(apptTable)
+      .leftJoin(clients, clientJoin)
+      .where(
+        and(
+          eq(apptTable.tenantId, tenantId),
+          eq(apptTable.status, "pending"),
+          gte(apptTable.startTime, now)
+        )
+      )
+      .orderBy(asc(apptTable.startTime))
+      .limit(3),
+    // Where to go from an empty week.
+    next: await tx
+      .select({ startTime: apptTable.startTime })
+      .from(apptTable)
+      .where(
+        and(
+          eq(apptTable.tenantId, tenantId),
+          gte(apptTable.startTime, parisDayBounds(nextMonday).start)
+        )
+      )
+      .orderBy(asc(apptTable.startTime))
+      .limit(1),
+  }));
+
+  // The weekend only shows when there is work on it.
+  const allDays = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+  const lastBusy = Math.max(
+    4,
+    ...week.map((a) => allDays.indexOf(parisDate(a.startTime)))
+  );
+  const days = allDays.slice(0, lastBusy + 1);
+  const nextWeekWithWork = next[0] && mondayOf(parisDate(next[0].startTime));
 
   return (
     <>
       <AppointmentNoticeToast status={confirmation} />
       <PageHeader
-        title="Rendez-vous"
-        description={`${upcoming.length} à venir`}
+        title={`Semaine du ${formatDate(monday, { day: "numeric", month: "long" })}`}
         actions={
           <>
-            <Button asChild variant="outline">
-              <Link href="/dashboard/appointments/availability">
-                <Settings2 className="size-4" /> Disponibilités
+            <Button asChild variant="outline" size="icon" className="size-12 border-transparent">
+              <Link href={`${PATH}?semaine=${addDays(monday, -7)}`} aria-label="Semaine précédente">
+                <ChevronLeft className="size-6" />
               </Link>
             </Button>
+            <Button asChild variant="outline" size="icon" className="size-12 border-transparent">
+              <Link href={`${PATH}?semaine=${nextMonday}`} aria-label="Semaine suivante">
+                <ChevronRight className="size-6" />
+              </Link>
+            </Button>
+            {!isCurrent && (
+              <Button asChild variant="outline" className="border-transparent">
+                <Link href={PATH}>Cette semaine</Link>
+              </Button>
+            )}
+            <Button asChild variant="outline" className="border-transparent">
+              <Link href={`${PATH}/availability`}>Disponibilités</Link>
+            </Button>
             <Button asChild>
-              <Link href="/dashboard/appointments/new">
-                <Plus className="size-4" /> Nouveau
+              <Link href={`${PATH}/new`}>
+                <Plus className="size-5" /> Nouveau rendez-vous
               </Link>
             </Button>
           </>
         }
       />
 
-      {rows.length === 0 ? (
+      {pending.length > 0 && (
+        <div className="mb-5 space-y-3">
+          {pending.map((a) => (
+            <NoticeBand
+              key={a.id}
+              soft
+              className="py-4"
+              actions={
+                <>
+                  <CancelAppointmentButton id={a.id} variant="ghost" size="sm" />
+                  <SetAppointmentButton
+                    id={a.id}
+                    to="confirmed"
+                    size="sm"
+                    className="bg-foreground text-background hover:bg-foreground/85"
+                  />
+                </>
+              }
+            >
+              <Link href={`${PATH}/${a.id}`} className="text-[17px] hover:underline">
+                <b>{a.clientName ?? a.title}</b>
+                {a.clientName && `, ${a.title}`} : à confirmer pour{" "}
+                {dayLabel(parisDate(a.startTime), today).toLowerCase()} à{" "}
+                {hourLabel(a.startTime)}.
+              </Link>
+            </NoticeBand>
+          ))}
+        </div>
+      )}
+
+      {week.length === 0 ? (
         <EmptyState
           mascotPose="empty"
-          title="Aucun rendez-vous"
-          description="Définissez vos disponibilités puis planifiez votre premier rendez-vous."
+          title={isCurrent ? "Rien cette semaine" : "Une semaine libre"}
+          description={
+            nextWeekWithWork
+              ? `Votre prochain rendez-vous est dans la semaine du ${formatDate(nextWeekWithWork, { day: "numeric", month: "long" })}.`
+              : "Planifiez un rendez-vous : le client peut recevoir une confirmation par e-mail."
+          }
           action={
-            <Button asChild>
-              <Link href="/dashboard/appointments/new">Planifier</Link>
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              {nextWeekWithWork && (
+                <Button asChild variant="secondary" size="lg">
+                  <Link href={`${PATH}?semaine=${nextWeekWithWork}`}>Voir cette semaine-là</Link>
+                </Button>
+              )}
+              <Button asChild size="lg">
+                <Link href={`${PATH}/new`}>Planifier</Link>
+              </Button>
+            </div>
           }
         />
       ) : (
-        <div className="space-y-8">
-          <Section
-            icon={CalendarClock}
-            title="À venir"
-            items={upcoming}
-            emptyLabel="Aucun rendez-vous à venir."
-          />
-          {past.length > 0 && (
-            <Section icon={CalendarDays} title="Passés" items={past} muted />
-          )}
-        </div>
+        <>
+          <div className="hidden md:block">
+            <WeekGrid days={days} items={week} now={now} />
+          </div>
+          <div className="md:hidden">
+            <WeekList days={days} items={week} now={now} />
+          </div>
+        </>
       )}
     </>
-  );
-}
-
-function Section({
-  icon: Icon,
-  title,
-  items,
-  emptyLabel,
-  muted,
-}: {
-  icon: typeof CalendarDays;
-  title: string;
-  items: Array<{
-    id: string;
-    title: string;
-    startTime: Date;
-    endTime: Date;
-    status: string;
-    client: { name: string } | null;
-  }>;
-  emptyLabel?: string;
-  muted?: boolean;
-}) {
-  return (
-    <div>
-      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
-        <Icon className="size-4 text-muted-foreground" />
-        {title}
-      </h3>
-      {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{emptyLabel}</p>
-      ) : (
-        <Card>
-          <CardContent className="p-0">
-            <ul className="divide-y divide-border">
-              {items.map((a) => (
-                <li key={a.id}>
-                  <Link
-                    href={`/dashboard/appointments/${a.id}`}
-                    className={`flex items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-muted ${
-                      muted ? "opacity-70" : ""
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="font-medium text-foreground">{a.title}</div>
-                      <div className="truncate text-sm text-muted-foreground">
-                        {a.client?.name ? `${a.client.name} · ` : ""}
-                        {formatDate(a.startTime, {
-                          weekday: "long",
-                          day: "numeric",
-                          month: "long",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </div>
-                    </div>
-                    <AppointmentStatusBadge status={a.status} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      )}
-    </div>
   );
 }

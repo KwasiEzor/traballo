@@ -44,7 +44,7 @@ export function NotificationList({
           <>
             <span
               className={cn(
-                "block text-sm text-foreground",
+                "block text-base text-foreground",
                 unread ? "font-semibold" : "font-medium"
               )}
             >
@@ -53,7 +53,7 @@ export function NotificationList({
             {n.body && (
               <span
                 className={cn(
-                  "mt-0.5 block text-sm text-muted-foreground",
+                  "mt-0.5 block text-[15px] text-muted-foreground",
                   compact && "line-clamp-2"
                 )}
               >
@@ -68,8 +68,8 @@ export function NotificationList({
             key={n.id}
             className={cn(
               "flex items-start gap-3",
-              compact ? "px-4 py-3" : "px-5 py-4",
-              unread && "bg-primary/[0.04]"
+              compact ? "px-4 py-3" : "px-6 py-4",
+              unread && "bg-primary-subtle/50"
             )}
           >
             <span
@@ -94,7 +94,7 @@ export function NotificationList({
               )}
               <time
                 dateTime={n.createdAt.toISOString()}
-                className="mt-1 block text-xs text-muted-foreground"
+                className="mt-1 block text-sm text-muted-foreground"
               >
                 {timeAgo(n.createdAt, reference)}
               </time>
@@ -104,7 +104,7 @@ export function NotificationList({
                 type="button"
                 onClick={() => markRead(n.id)}
                 disabled={pending}
-                className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
+                className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
                 aria-label={`Marquer « ${n.title} » comme lue`}
                 title="Marquer comme lue"
               >

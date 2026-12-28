@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { Sparkles, ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonProps } from "@/components/ui/button";
 
 type Plan = "free" | "pro" | "business" | string;
 
@@ -15,36 +13,23 @@ function nextPlan(plan: Plan): "pro" | "business" | null {
 const LABEL = { pro: "Pro", business: "Business" } as const;
 const HREF = "/dashboard/settings?tab=abonnement";
 
-/** Compact inline button — safe to drop anywhere; renders nothing on Business. */
+/** Compact inline button, safe to drop anywhere; renders nothing on Business. */
 export function UpgradeButton({
   plan,
-  size = "sm",
-  variant = "default",
+  size,
+  variant,
   className,
-}: {
-  plan: Plan;
-  size?: "sm" | "md" | "lg";
-  variant?: "default" | "ghost" | "outline";
-  className?: string;
-}) {
+}: { plan: Plan } & Pick<ButtonProps, "size" | "variant" | "className">) {
   const target = nextPlan(plan);
   if (!target) return null;
   return (
-    <Button
-      asChild
-      size={size}
-      variant={variant === "default" ? "primary" : variant}
-      className={className}
-    >
-      <Link href={HREF}>
-        <Sparkles className="size-4" />
-        Passer à {LABEL[target]}
-      </Link>
+    <Button asChild size={size} variant={variant} className={className}>
+      <Link href={HREF}>Passer à {LABEL[target]}</Link>
     </Button>
   );
 }
 
-/** Page-level card — headline + reason + CTA. Renders nothing on Business. */
+/** Page-level card: headline, reason, button. Renders nothing on Business. */
 export function UpgradeCard({
   plan,
   reason,
@@ -60,35 +45,20 @@ export function UpgradeCard({
 
   const defaultReason =
     target === "pro"
-      ? "Factures illimitées et conformes Factur-X, rendez-vous en ligne, domaine personnalisé, site sans marque Traballo."
-      : "Agent IA sur votre site, WhatsApp Business, rappels SMS, analytics visiteurs et inbox unifiée.";
+      ? "Factures illimitées, relances et rappels automatiques, galerie et avis sur votre site."
+      : "Un assistant répond aux visiteurs de votre site et vous transmet leurs demandes.";
 
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-3 rounded-xl border border-primary/20 bg-primary-subtle p-5 sm:flex-row sm:items-center sm:justify-between",
-        className
-      )}
-    >
-      <div className="flex items-start gap-3">
-        <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
-          <Sparkles className="size-5" />
+    <div className={className}>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl bg-primary-subtle px-6 py-5">
+        <div className="min-w-0 max-w-[44rem]">
+          <p className="font-display text-xl font-bold">Passez au plan {LABEL[target]}</p>
+          <p className="mt-1 text-foreground/80">{reason ?? defaultReason}</p>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-foreground">
-            Passez au plan {LABEL[target]}
-          </p>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {reason ?? defaultReason}
-          </p>
-        </div>
+        <Button asChild>
+          <Link href={HREF}>Voir le plan {LABEL[target]}</Link>
+        </Button>
       </div>
-      <Button asChild size="sm" className="shrink-0">
-        <Link href={HREF}>
-          Voir le plan {LABEL[target]}
-          <ArrowRight className="size-4" />
-        </Link>
-      </Button>
     </div>
   );
 }

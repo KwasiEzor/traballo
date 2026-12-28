@@ -24,10 +24,7 @@ export default async function AvailabilityPage() {
       <PageHeader
         title="Disponibilités"
         description="Vos créneaux hebdomadaires. Vos clients ne peuvent réserver que dans ces plages."
-        breadcrumb={[
-          { label: "Rendez-vous", href: "/dashboard/appointments" },
-          { label: "Disponibilités" },
-        ]}
+        back={{ label: "Agenda", href: "/dashboard/appointments" }}
       />
       <Card className="max-w-2xl">
         <CardContent className="pt-6">

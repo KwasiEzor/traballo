@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import { requireAuth } from "@/lib/auth";
+import { getArtisanProfile } from "@/lib/artisan/profile";
 import { withTenant } from "@/lib/db/tenant";
 import { clients as clientsTable } from "@/db/schema";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -16,24 +17,31 @@ export default async function NewInvoicePage({
 }) {
   const { client } = await searchParams;
   const { tenantId } = await requireAuth();
-  const clients = await withTenant(tenantId, (tx) =>
-    tx.query.clients.findMany({
-      where: eq(clientsTable.tenantId, tenantId),
-      orderBy: (c, { asc }) => [asc(c.name)],
-      columns: { id: true, name: true },
-    })
-  );
+  const [profile, clients] = await Promise.all([
+    getArtisanProfile(),
+    withTenant(tenantId, (tx) =>
+      tx.query.clients.findMany({
+        where: eq(clientsTable.tenantId, tenantId),
+        orderBy: (c, { asc }) => [asc(c.name)],
+        columns: { id: true, name: true, address: true },
+      }),
+    ),
+  ]);
 
   return (
     <>
       <PageHeader
         title="Nouvelle facture"
-        breadcrumb={[
-          { label: "Factures", href: "/dashboard/invoices" },
-          { label: "Nouvelle" },
-        ]}
+        back={{ label: "Factures", href: "/dashboard/invoices" }}
       />
-      <InvoiceForm clients={clients} defaultClientId={client} />
+      <InvoiceForm
+        clients={clients}
+        defaultClientId={client}
+        artisan={{
+          businessName: profile?.businessName ?? "Votre entreprise",
+          address: profile?.address ?? null,
+        }}
+      />
     </>
   );
 }

@@ -1,29 +1,33 @@
 import Link from "next/link";
-import {
-  Wallet,
-  Clock,
-  CalendarClock,
-  Users,
-  Plus,
-  ArrowRight,
-  ReceiptText,
-  CalendarDays,
-} from "lucide-react";
+import { ArrowRight, MapPin, Phone, Plus } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
 import { getArtisanProfile } from "@/lib/artisan/profile";
-import { getDashboardSummary } from "@/lib/dashboard/queries";
-import { UpgradeCard } from "@/components/dashboard/upgrade-cta";
-import { formatEUR, formatDate } from "@/lib/utils";
+import {
+  getDashboardSummary,
+  type DashboardSummary,
+  type HomeAppointment,
+} from "@/lib/dashboard/queries";
+import { capitalize, dayLabel, hourLabel, mapsUrl, telHref } from "@/lib/dashboard/agenda";
+import { daysOverdue } from "@/lib/invoices/reminders";
+import { timeAgo } from "@/lib/notifications/present";
+import { parisDate } from "@/lib/time";
+import { formatDate, formatEUR } from "@/lib/utils";
+import { Mascot } from "@/components/shared/mascot";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/dashboard/stat-card";
-import { EmptyState } from "@/components/dashboard/empty-state";
+import { NoticeBand } from "@/components/dashboard/notice-band";
+import { UpgradeCard } from "@/components/dashboard/upgrade-cta";
 import {
-  InvoiceStatusBadge,
-  AppointmentStatusBadge,
-} from "@/components/dashboard/status-badge";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+  RemindInvoiceButton,
+  SetAppointmentButton,
+} from "@/components/dashboard/quick-actions";
 import { Button } from "@/components/ui/button";
-import { Alert, AlertContent, AlertTitle, AlertDescription } from "@/components/ui/alert";
+
+export const dynamic = "force-dynamic";
+
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
+/** « de février », « d'avril ». */
+const ofMonth = (month: string) => (/^[aeiouhéâ]/i.test(month) ? `d'${month}` : `de ${month}`);
 
 export default async function DashboardHome({
   searchParams,
@@ -31,205 +35,283 @@ export default async function DashboardHome({
   searchParams: Promise<{ welcome?: string }>;
 }) {
   const { welcome } = await searchParams;
-  const [{ plan }, profile, summary] = await Promise.all([
+  const [{ plan }, profile, s] = await Promise.all([
     requireAuth(),
     getArtisanProfile(),
     getDashboardSummary(),
   ]);
-  const firstName = (profile?.ownerName ?? "").split(" ")[0] || null;
+  const firstName = (profile?.ownerName ?? "").trim().split(/\s+/)[0];
+  const [next, ...later] = s.upcoming;
+  const month = formatDate(s.today, { month: "long" });
+  const jobs =
+    s.jobsToday === 0 ? "rien de prévu à l'agenda" : `${s.jobsToday} rendez-vous`;
 
   return (
     <>
       <PageHeader
-        title={firstName ? `Bonjour, ${firstName}` : "Tableau de bord"}
-        description="Voici l'essentiel de votre activité."
+        title={firstName ? `Bonjour ${firstName}` : "Bonjour"}
+        description={`${capitalize(
+          formatDate(s.today, { weekday: "long", day: "numeric", month: "long" })
+        )}, ${jobs}`}
         actions={
           <Button asChild>
             <Link href="/dashboard/invoices/new">
-              <Plus className="size-4" /> Nouvelle facture
+              <Plus className="size-5" /> Nouvelle facture
             </Link>
           </Button>
         }
       />
 
       {welcome && (
-        <Alert variant="success" className="mb-6">
-          <AlertContent>
-            <AlertTitle>Votre compte est prêt.</AlertTitle>
-            <AlertDescription>
-              Prochaine étape : personnalisez votre{" "}
-              <Link href="/dashboard/site" className="font-medium underline">
-                site public
-              </Link>{" "}
-              ou créez votre première facture.
-            </AlertDescription>
-          </AlertContent>
-        </Alert>
+        <NoticeBand
+          className="mb-5"
+          title="Votre atelier est ouvert"
+          actions={
+            <Button asChild className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85">
+              <Link href="/dashboard/site">Voir mon site</Link>
+            </Button>
+          }
+        >
+          Votre site attend votre accord. Relisez-le, puis publiez-le quand il vous plaît.
+        </NoticeBand>
       )}
 
-      <UpgradeCard plan={plan} className="mb-6" />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Encaissé ce mois"
-          value={formatEUR(summary.paidThisMonth)}
-          icon={Wallet}
-          hint="factures payées"
-        />
-        <StatCard
-          label="En attente de paiement"
-          value={formatEUR(summary.outstanding)}
-          icon={Clock}
-          hint={`${summary.outstandingCount} facture${summary.outstandingCount > 1 ? "s" : ""}`}
-        />
-        <StatCard
-          label="Rendez-vous à venir"
-          value={summary.upcomingAppointments}
-          icon={CalendarClock}
-          hint={
-            summary.pendingAppointments > 0
-              ? `${summary.pendingAppointments} à confirmer`
-              : "aucun en attente"
-          }
-        />
-        <StatCard
-          label="Clients"
-          value={summary.clientCount}
-          icon={Users}
-          hint="au carnet"
-        />
-      </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader className="flex-row items-center justify-between">
-            <CardTitle>Dernières factures</CardTitle>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/dashboard/invoices">
-                Tout voir <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          </CardHeader>
-          <CardContent>
-            {summary.recentInvoices.length === 0 ? (
-              <EmptyState
-                mascotPose="empty"
-                title="Aucune facture"
-                description="Créez votre première facture pour la retrouver ici."
-                action={
-                  <Button asChild size="sm">
-                    <Link href="/dashboard/invoices/new">Nouvelle facture</Link>
-                  </Button>
-                }
-              />
-            ) : (
-              <ul className="divide-y divide-border">
-                {summary.recentInvoices.map((inv) => (
-                  <li key={inv.id}>
-                    <Link
-                      href={`/dashboard/invoices/${inv.id}`}
-                      className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-muted"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-sm font-medium text-foreground">
-                          {inv.invoiceNumber}
-                        </div>
-                        <div className="truncate text-xs text-muted-foreground">
-                          {inv.clientName ?? "Client supprimé"} ·{" "}
-                          {formatDate(inv.issueDate, { day: "numeric", month: "short" })}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-sm font-medium tabular-nums text-foreground">
-                          {formatEUR(inv.total)}
-                        </span>
-                        <InvoiceStatusBadge status={inv.status} />
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex-row items-center justify-between">
-            <CardTitle>Prochains rendez-vous</CardTitle>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/dashboard/appointments">
-                Tout voir <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          </CardHeader>
-          <CardContent>
-            {summary.nextAppointments.length === 0 ? (
-              <EmptyState
-                mascotPose="empty"
-                title="Aucun rendez-vous"
-                description="Vos rendez-vous à venir apparaîtront ici."
-                action={
-                  <Button asChild size="sm">
-                    <Link href="/dashboard/appointments/new">Planifier</Link>
-                  </Button>
-                }
-              />
-            ) : (
-              <ul className="divide-y divide-border">
-                {summary.nextAppointments.map((a) => (
+      <div className="grid gap-5 xl:grid-cols-[3fr_2fr]">
+        <div className="flex min-w-0 flex-col gap-5">
+          {next ? <NextJob job={next} today={s.today} /> : <NoJob />}
+          {later.length > 0 && (
+            <section className="flex-1 rounded-2xl bg-card px-6 pt-5 pb-3">
+              <h2 className="text-[1.375rem] font-bold">Ensuite</h2>
+              <ul className="mt-2 divide-y divide-border">
+                {later.map((a) => (
                   <li key={a.id}>
-                    <Link
-                      href={`/dashboard/appointments/${a.id}`}
-                      className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-muted"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-sm font-medium text-foreground">
-                          {a.title}
-                        </div>
-                        <div className="truncate text-xs text-muted-foreground">
-                          {a.clientName ? `${a.clientName} · ` : ""}
-                          {formatDate(a.startTime, {
-                            weekday: "short",
-                            day: "numeric",
-                            month: "short",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                        </div>
-                      </div>
-                      <AppointmentStatusBadge status={a.status} />
-                    </Link>
+                    <LaterJob job={a} today={s.today} />
                   </li>
                 ))}
               </ul>
-            )}
-          </CardContent>
-        </Card>
+            </section>
+          )}
+        </div>
+        <Todo summary={s} />
       </div>
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>Actions rapides</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { href: "/dashboard/invoices/new", label: "Créer une facture", icon: ReceiptText },
-            { href: "/dashboard/clients/new", label: "Ajouter un client", icon: Users },
-            { href: "/dashboard/appointments/new", label: "Planifier un RDV", icon: CalendarDays },
-            { href: "/dashboard/site", label: "Modifier mon site", icon: ArrowRight },
-          ].map((q) => (
-            <Button key={q.href} asChild variant="outline" className="h-auto justify-start py-3">
-              <Link href={q.href}>
-                <q.icon className="size-4 text-primary" />
-                {q.label}
-              </Link>
-            </Button>
-          ))}
-        </CardContent>
-      </Card>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard
+          label={`Encaissé au mois ${ofMonth(month)}`}
+          value={formatEUR(s.paidThisMonth)}
+          hint={s.paidCount > 0 ? plural(s.paidCount, "facture") : "aucune facture réglée"}
+        />
+        <StatCard
+          label="Encore à recevoir"
+          value={formatEUR(s.outstanding)}
+          hint={
+            s.overdueTotal > 0
+              ? `dont ${formatEUR(s.overdueTotal)} en retard`
+              : s.outstandingCount > 0
+                ? plural(s.outstandingCount, "facture")
+                : "tout est réglé"
+          }
+          tone={s.overdueTotal > 0 ? "alert" : "muted"}
+        />
+        <StatCard
+          label="Demandes du site"
+          value={s.leadsThisMonth}
+          hint={`au mois ${ofMonth(month)}`}
+        />
+      </div>
+
+      <UpgradeCard plan={plan} className="mt-5" />
     </>
   );
 }
 
-// dashboard home reads live data
-export const dynamic = "force-dynamic";
+function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
+  const day = parisDate(job.startTime);
+  const route = mapsUrl(job.clientAddress);
+  const call = telHref(job.clientPhone);
+  const place = [job.clientName, job.clientAddress?.replace(/\s*\n+\s*/g, ", ")]
+    .filter(Boolean)
+    .join(", ");
+
+  return (
+    <section className="flex flex-col gap-5 rounded-2xl bg-deep p-6 text-deep-foreground sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold">
+        <span>
+          {day !== today && `${dayLabel(day, today)}, `}
+          {hourLabel(job.startTime)} à {hourLabel(job.endTime)}
+        </span>
+        <span className="rounded-full bg-helmet px-3.5 py-1 text-[15px] text-helmet-foreground">
+          {job.startTime <= new Date() ? "En cours" : "Prochain rendez-vous"}
+        </span>
+      </div>
+      <div>
+        <h2 className="text-[1.75rem] font-bold leading-tight sm:text-4xl">
+          <Link href={`/dashboard/appointments/${job.id}`} className="hover:underline">
+            {job.title}
+          </Link>
+        </h2>
+        {place && <p className="mt-2 text-[17px] text-deep-muted">{place}</p>}
+      </div>
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {route && (
+          <Button asChild size="lg" className="bg-white text-[#132f80] hover:bg-white/90">
+            <a href={route} target="_blank" rel="noopener noreferrer">
+              <MapPin className="size-5" /> Itinéraire
+            </a>
+          </Button>
+        )}
+        {call && (
+          <Button asChild size="lg" className="bg-white/15 text-white hover:bg-white/25">
+            <a href={call}>
+              <Phone className="size-5" /> Appeler
+            </a>
+          </Button>
+        )}
+        {!route && !call && (
+          <Button asChild size="lg" className="bg-white/15 text-white hover:bg-white/25">
+            <Link href={`/dashboard/appointments/${job.id}`}>Voir le rendez-vous</Link>
+          </Button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function NoJob() {
+  return (
+    <section className="flex flex-1 flex-col items-start justify-center gap-4 rounded-2xl bg-deep p-7 text-deep-foreground">
+      <div>
+        <h2 className="text-[1.75rem] font-bold leading-tight">Aucun rendez-vous à venir</h2>
+        <p className="mt-2 text-[17px] text-deep-muted">
+          Planifiez le prochain : l&apos;adresse et le numéro du client seront ici, prêts à servir.
+        </p>
+      </div>
+      <Button asChild variant="helmet" size="lg">
+        <Link href="/dashboard/appointments/new">Planifier un rendez-vous</Link>
+      </Button>
+    </section>
+  );
+}
+
+function LaterJob({ job, today }: { job: HomeAppointment; today: string }) {
+  const day = parisDate(job.startTime);
+  return (
+    <Link
+      href={`/dashboard/appointments/${job.id}`}
+      className="-mx-3 flex items-baseline gap-4 rounded-lg px-3 py-4 hover:bg-muted/60"
+    >
+      <span className="w-[4.75rem] shrink-0 font-display text-xl font-bold">
+        {hourLabel(job.startTime)}
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[17px] font-semibold">{job.title}</span>
+        <span className="block text-[15px] text-muted-foreground">
+          {[day !== today && dayLabel(day, today), job.clientName].filter(Boolean).join(", ") ||
+            "Sans client"}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+function TodoRow({
+  title,
+  detail,
+  alert,
+  href,
+  children,
+}: {
+  title: string;
+  detail: string;
+  alert?: boolean;
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="flex items-center justify-between gap-4 py-4">
+      <Link href={href} className="min-w-0 hover:underline">
+        <span className="block truncate text-[17px] font-semibold">{title}</span>
+        <span
+          className={`block text-[15px] ${alert ? "text-destructive" : "text-muted-foreground"}`}
+        >
+          {detail}
+        </span>
+      </Link>
+      {children}
+    </li>
+  );
+}
+
+function Todo({ summary: s }: { summary: DashboardSummary }) {
+  const count =
+    s.overdueInvoices.length + s.unreadLeads.length + s.pendingAppointments.length;
+  const now = new Date();
+
+  return (
+    <section aria-label="À régler" className="flex min-w-0 flex-col gap-5">
+      <div className="flex items-center gap-4 rounded-2xl bg-helmet px-5 py-4 text-helmet-foreground">
+        <Mascot pose={count === 0 ? "success" : "welcome"} size={92} />
+        <p className="text-lg font-semibold leading-snug">
+          {count === 0
+            ? "Rien à régler. Bon chantier !"
+            : count === 1
+              ? "Une petite chose à régler, et la journée est à vous."
+              : `${count} petites choses à régler, et la journée est à vous.`}
+        </p>
+      </div>
+      {count > 0 && (
+        <ul className="flex-1 divide-y divide-border rounded-2xl bg-card px-6 py-1">
+          {s.overdueInvoices.map((i) => {
+            const late = daysOverdue(i.dueDate, s.today);
+            return (
+              <TodoRow
+                key={i.id}
+                title={i.clientName ?? i.invoiceNumber}
+                detail={`${formatEUR(i.total)}, ${plural(late, "jour")} de retard`}
+                href={`/dashboard/invoices/${i.id}`}
+                alert
+              >
+                {i.clientEmail ? (
+                  <RemindInvoiceButton invoice={i} variant="helmet" size="sm" />
+                ) : (
+                  <Button asChild variant="secondary" size="sm">
+                    <Link href={`/dashboard/invoices/${i.id}`}>Voir</Link>
+                  </Button>
+                )}
+              </TodoRow>
+            );
+          })}
+          {s.unreadLeads.map((l) => (
+            <TodoRow
+              key={l.id}
+              title={l.title}
+              detail={`Reçue ${timeAgo(l.createdAt, now)}`}
+              href="/dashboard/notifications"
+            >
+              <Button asChild variant="secondary" size="sm">
+                <Link href="/dashboard/notifications">Lire</Link>
+              </Button>
+            </TodoRow>
+          ))}
+          {s.pendingAppointments.map((a) => (
+            <TodoRow
+              key={a.id}
+              title={a.clientName ?? a.title}
+              detail={`${dayLabel(parisDate(a.startTime), s.today)} à ${hourLabel(a.startTime)}`}
+              href={`/dashboard/appointments/${a.id}`}
+            >
+              <SetAppointmentButton id={a.id} to="confirmed" variant="secondary" size="sm" />
+            </TodoRow>
+          ))}
+        </ul>
+      )}
+      {count === 0 && (
+        <Button asChild variant="outline" className="border-transparent">
+          <Link href="/dashboard/appointments">
+            Ouvrir l&apos;agenda <ArrowRight className="size-5" />
+          </Link>
+        </Button>
+      )}
+    </section>
+  );
+}

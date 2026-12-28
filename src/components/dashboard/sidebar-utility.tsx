@@ -14,10 +14,10 @@ export function SidebarUtility({
   onNavigate?: () => void;
 }) {
   const cls =
-    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/65 transition-colors hover:bg-sidebar-accent/40 hover:text-sidebar-foreground";
+    "flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground";
 
   return (
-    <div className="flex flex-col gap-0.5">
+    <div className="flex flex-col ">
       {sitePublished && (
         <a
           href={siteUrl}
@@ -26,12 +26,12 @@ export function SidebarUtility({
           onClick={onNavigate}
           className={cls}
         >
-          <ExternalLink className="size-[18px] shrink-0 text-sidebar-foreground/45" />
+          <ExternalLink className="size-5 shrink-0" />
           Voir mon site
         </a>
       )}
       <a href="mailto:aide@traballo.pro" onClick={onNavigate} className={cls}>
-        <LifeBuoy className="size-[18px] shrink-0 text-sidebar-foreground/45" />
+        <LifeBuoy className="size-5 shrink-0" />
         Aide &amp; support
       </a>
     </div>

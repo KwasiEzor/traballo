@@ -1,7 +1,8 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Plus, ReceiptText, Users, CalendarDays } from "lucide-react";
+import { ReceiptText, Users, CalendarDays } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -11,22 +12,30 @@ import {
 
 const ACTIONS = [
   { label: "Nouvelle facture", href: "/dashboard/invoices/new", icon: ReceiptText },
-  { label: "Nouveau client", href: "/dashboard/clients/new", icon: Users },
   { label: "Nouveau rendez-vous", href: "/dashboard/appointments/new", icon: CalendarDays },
+  { label: "Nouveau client", href: "/dashboard/clients/new", icon: Users },
 ];
 
-export function CreateMenu({ onNavigate }: { onNavigate?: () => void }) {
+/** Creation shortcuts, opened by the trigger passed as child. */
+export function CreateMenu({
+  align = "end",
+  children,
+}: {
+  align?: "start" | "center" | "end";
+  children: React.ReactNode;
+}) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full items-center justify-center gap-2 rounded-lg bg-sidebar-primary px-3 py-2 text-sm font-semibold text-sidebar-primary-foreground shadow-sm outline-none transition-[filter,transform] hover:brightness-105 focus-visible:ring-2 focus-visible:ring-sidebar-ring active:scale-[0.98]">
-        <Plus className="size-4" />
-        Créer
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-56">
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuContent align={align} sideOffset={10} className="w-64 rounded-xl p-2">
         {ACTIONS.map((a) => (
-          <DropdownMenuItem key={a.href} asChild onSelect={onNavigate}>
+          <DropdownMenuItem
+            key={a.href}
+            asChild
+            className="min-h-12 rounded-lg px-3 text-base font-medium"
+          >
             <Link href={a.href}>
-              <a.icon /> {a.label}
+              <a.icon className="size-5" /> {a.label}
             </Link>
           </DropdownMenuItem>
         ))}

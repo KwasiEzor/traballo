@@ -81,10 +81,7 @@ export default async function AdminTenantDetailPage({
     <>
       <PageHeader
         title={profile?.businessName ?? tenant.slug}
-        breadcrumb={[
-          { label: "Artisans", href: "/admin/tenants" },
-          { label: profile?.businessName ?? tenant.slug },
-        ]}
+        back={{ label: "Artisans", href: "/admin/tenants" }}
         actions={
           <div className="flex items-center gap-2">
             <Badge
