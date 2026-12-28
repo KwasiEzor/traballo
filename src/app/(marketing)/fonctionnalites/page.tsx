@@ -24,10 +24,8 @@ import {
 import { Section, SectionIntro } from "@/components/marketing/section";
 import { FeatureShowcase } from "@/components/marketing/feature-showcase";
 import { CtaBand } from "@/components/marketing/cta-band";
-import { GrainGradient } from "@/components/marketing/grain-gradient";
-import { DimensionMark } from "@/components/marketing/dimension-mark";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { Card } from "@/components/ui/card";
 import {
   InvoiceMock,
   SiteMock,
@@ -51,7 +49,6 @@ const PILLAR_LINKS = [
 const showcase = [
   {
     id: "site",
-    eyebrow: "Site web",
     title: "Un site professionnel, sans agence",
     description:
       "Choisissez un template à votre métier, ajustez le texte et les couleurs, publiez. Votre site est optimisé pour le mobile et le référencement local dès le départ.",
@@ -67,7 +64,6 @@ const showcase = [
   },
   {
     id: "facturation",
-    eyebrow: "Facturation",
     title: "Devis, factures et conformité 2026 / 2027",
     description:
       "Un flux simple du devis à l'encaissement, avec la conformité e-facturation gérée pour vous : format Factur-X, transmission PEPPOL, numérotation légale.",
@@ -84,7 +80,6 @@ const showcase = [
   },
   {
     id: "agent-ia",
-    eyebrow: "Agent IA",
     title: "Un standard téléphonique qui écrit",
     description:
       "L'agent répond aux visiteurs de votre site à toute heure, dans le ton que vous choisissez. Il qualifie la demande, propose un créneau et vous transmet le lead.",
@@ -101,7 +96,6 @@ const showcase = [
   },
   {
     id: "rendez-vous",
-    eyebrow: "Rendez-vous",
     title: "Un agenda qui se remplit tout seul",
     description:
       "Définissez vos disponibilités hebdomadaires une fois. Vos clients réservent en ligne, reçoivent une confirmation et des rappels — vous validez d'un geste.",
@@ -151,83 +145,64 @@ const WITH = [
 export default function FonctionnalitesPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <GrainGradient />
-        <div className="container-page relative py-20 text-center sm:py-24">
-          <Reveal className="mx-auto flex max-w-2xl flex-col items-center">
-            <DimensionMark label="Fonctionnalités" />
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-              Tout ce qu&apos;il faut pour gérer votre activité
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground">
-              Quatre outils principaux qui se parlent, et une multitude de
-              détails pensés pour l&apos;artisan indépendant.
-            </p>
-          </Reveal>
-
-          <RevealGroup className="mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-2">
-            {PILLAR_LINKS.map((p) => (
-              <RevealItem key={p.id}>
-                <a
-                  href={`#${p.id}`}
-                  className="hover-lift inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground shadow-sm"
-                >
-                  <p.icon className="size-4 text-primary" />
-                  {p.label}
-                </a>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
+      <PageHero
+        title="Tout ce qu'il faut pour gérer votre activité"
+        lede="Quatre outils qui se parlent, et des détails pensés pour l'artisan indépendant."
+        pose="empty"
+      >
+        <nav aria-label="Les quatre outils" className="flex flex-wrap gap-2.5">
+          {PILLAR_LINKS.map((p) => (
+            <a
+              key={p.id}
+              href={`#${p.id}`}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-card px-5 font-semibold transition-colors hover:bg-primary-subtle"
+            >
+              <p.icon className="size-5 text-primary" />
+              {p.label}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
 
       {/* Les 4 piliers */}
-      <Section className="pt-16 sm:pt-20">
+      <Section className="bg-card">
         <FeatureShowcase items={showcase} />
       </Section>
 
       {/* Et aussi */}
-      <Section className="border-y border-border bg-muted/40">
-        <SectionIntro eyebrow="Et aussi" title="Les détails qui comptent" />
-        <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Section>
+        <SectionIntro title="Les détails qui comptent" />
+        <RevealGroup className="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {GRID.map((f) => (
-            <RevealItem key={f.title}>
-              <Card className="hover-lift h-full rounded-2xl p-6">
-                <div className="grid size-11 place-items-center rounded-lg bg-primary-subtle text-primary">
-                  <f.icon className="size-5" />
-                </div>
-                <h3 className="mt-4 font-display text-base font-semibold text-foreground">
-                  {f.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground text-pretty">
-                  {f.text}
-                </p>
-              </Card>
+            <RevealItem key={f.title} className="flex gap-4">
+              <f.icon className="mt-0.5 size-6 shrink-0 text-primary" />
+              <div>
+                <h3 className="text-lg font-bold">{f.title}</h3>
+                <p className="mt-1 leading-normal text-muted-foreground text-pretty">{f.text}</p>
+              </div>
             </RevealItem>
           ))}
         </RevealGroup>
       </Section>
 
       {/* La différence */}
-      <Section>
+      <Section className="bg-card">
         <SectionIntro
-          eyebrow="La différence"
           title="Cinq abonnements qui s'ignorent, ou un seul outil cohérent"
         />
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-9 grid gap-6 md:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-2xl border border-border bg-muted/40 p-6 sm:p-7">
-              <p className="text-sm font-semibold text-muted-foreground">
+            <div className="h-full rounded-3xl bg-background p-7 sm:p-8">
+              <p className="font-display text-2xl font-bold">
                 Sans Traballo
               </p>
               <ul className="mt-4 space-y-3">
                 {WITHOUT.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 text-[15px] text-muted-foreground"
+                    className="flex gap-3 text-[17px] text-muted-foreground"
                   >
-                    <X className="mt-0.5 size-4 shrink-0 text-muted-foreground/60" />
+                    <X className="mt-0.5 size-5 shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -236,22 +211,18 @@ export default function FonctionnalitesPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="relative h-full overflow-hidden rounded-2xl border border-primary/25 bg-primary-subtle p-6 sm:p-7">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-blueprint opacity-[0.4] [mask-image:radial-gradient(ellipse_70%_60%_at_100%_0%,black,transparent)]"
-              />
-              <div className="relative">
-                <p className="text-sm font-semibold text-primary">
+            <div className="h-full rounded-3xl bg-deep p-7 text-deep-foreground sm:p-8">
+              <div>
+                <p className="font-display text-2xl font-bold">
                   Avec Traballo
                 </p>
                 <ul className="mt-4 space-y-3">
                   {WITH.map((item) => (
                     <li
                       key={item}
-                      className="flex gap-3 text-[15px] text-foreground"
+                      className="flex gap-3 text-[17px]"
                     >
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <Check className="mt-0.5 size-5 shrink-0 text-helmet" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -264,7 +235,7 @@ export default function FonctionnalitesPage() {
         <Reveal className="mt-8">
           <Link
             href="/tarifs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-[17px] font-semibold text-primary hover:underline"
           >
             Comparer les plans en détail
             <ArrowRight className="size-4" />

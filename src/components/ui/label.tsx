@@ -12,7 +12,7 @@ function Label({
     <LabelPrimitive.Root
       data-slot="label"
       className={cn(
-        "flex items-center gap-2 text-sm font-medium leading-none select-none",
+        "flex items-center gap-2 text-base font-semibold leading-none select-none",
         "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
         className
       )}

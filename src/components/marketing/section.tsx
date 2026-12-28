@@ -10,32 +10,18 @@ export function Section({
   ...props
 }: React.ComponentProps<"section"> & { containerClassName?: string }) {
   return (
-    <section id={id} className={cn("py-20 sm:py-28", className)} {...props}>
+    <section id={id} className={cn("py-16 sm:py-24", className)} {...props}>
       <div className={cn("container-page", containerClassName)}>{children}</div>
     </section>
   );
 }
 
-export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
-        "text-xs font-semibold uppercase tracking-[0.14em] text-primary",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
 export function SectionIntro({
-  eyebrow,
   title,
   lede,
-  align = "center",
+  align = "left",
   className,
 }: {
-  eyebrow?: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   align?: "center" | "left";
@@ -44,19 +30,14 @@ export function SectionIntro({
   return (
     <Reveal
       className={cn(
-        "flex flex-col gap-4",
-        align === "center" ? "mx-auto max-w-2xl text-center items-center" : "max-w-2xl",
+        "flex max-w-3xl flex-col gap-4",
+        align === "center" && "mx-auto items-center text-center",
         className
       )}
     >
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-        {title}
-      </h2>
+      <h2 className="title-lg text-foreground">{title}</h2>
       {lede && (
-        <p className="text-lg leading-relaxed text-muted-foreground text-pretty">
-          {lede}
-        </p>
+        <p className="text-lg leading-normal text-muted-foreground text-pretty">{lede}</p>
       )}
     </Reveal>
   );

@@ -1,42 +1,30 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { signOutAction } from "@/app/dashboard/actions";
-
-function initials(name: string) {
-  return (
-    name
-      .split(/\s+/)
-      .map((s) => s[0])
-      .filter(Boolean)
-      .slice(0, 2)
-      .join("")
-      .toUpperCase() || "T"
-  );
-}
+import { initials } from "@/components/dashboard/initials";
 
 export function SidebarUser({ name, plan }: { name: string; plan: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-sidebar-border bg-sidebar-accent/30 px-3 py-2.5">
-      <Avatar className="size-8 shrink-0">
-        <AvatarFallback className="text-xs">{initials(name)}</AvatarFallback>
-      </Avatar>
+    <div className="flex items-center gap-3 px-1.5">
+      <span
+        aria-hidden="true"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-helmet font-bold text-helmet-foreground"
+      >
+        {initials(name)}
+      </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-sidebar-foreground">
-          {name}
-        </p>
-        <p className="text-[11px] capitalize text-sidebar-foreground/55">
-          Plan {plan}
-        </p>
+        <p className="truncate font-semibold text-sidebar-foreground">{name}</p>
+        <p className="text-sm capitalize text-muted-foreground">Plan {plan}</p>
       </div>
       <form action={signOutAction}>
         <button
           type="submit"
           aria-label="Se déconnecter"
-          className="rounded-md p-1.5 text-sidebar-foreground/55 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          title="Se déconnecter"
+          className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-sidebar-accent"
         >
-          <LogOut className="size-4" />
+          <LogOut className="size-5" />
         </button>
       </form>
     </div>

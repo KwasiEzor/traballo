@@ -10,10 +10,9 @@ import {
   Rocket,
   ArrowRight,
 } from "lucide-react";
-import { Section, SectionIntro, Eyebrow } from "@/components/marketing/section";
+import { Section, SectionIntro } from "@/components/marketing/section";
 import { CtaBand } from "@/components/marketing/cta-band";
-import { GrainGradient } from "@/components/marketing/grain-gradient";
-import { DimensionMark } from "@/components/marketing/dimension-mark";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { Button } from "@/components/ui/button";
@@ -60,19 +59,16 @@ const MARKET = [
 
 const APPROACH = [
   {
-    n: "01",
     icon: Ear,
     title: "On écoute le terrain",
     text: "On passe du temps avec des plombiers, des électriciens, des entreprises de nettoyage. On regarde comment ils travaillent vraiment, pas comment on imagine qu'ils travaillent.",
   },
   {
-    n: "02",
     icon: FlaskConical,
     title: "On teste chaque écran",
     text: "Aucune fonctionnalité ne sort sans avoir été mise entre les mains d'un artisan. Si l'action n'est pas évidente en trois secondes, on recommence.",
   },
   {
-    n: "03",
     icon: Rocket,
     title: "On livre, puis on ajuste",
     text: "Des mises à jour fréquentes, guidées par les retours d'usage. Le produit s'améliore avec vous, à un rythme que vous n'avez pas à suivre.",
@@ -82,82 +78,34 @@ const APPROACH = [
 export default function AProposPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <GrainGradient />
-        <div className="container-page relative py-20 sm:py-28">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-            <Reveal>
-              <DimensionMark label="À propos · Manifeste" />
-              <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-                Le numérique fait pour ceux qui font
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-                Les artisans et les petites entreprises de service sont des
-                professionnels hautement qualifiés. Dans l&apos;économie
-                numérique, ils sont pourtant structurellement désavantagés :
-                outils anglophones et coûteux, pensés pour des équipes de
-                cinquante techniciens — ou bricolages entre papier, Excel et
-                WhatsApp personnel.
-              </p>
-              <p className="mt-4 max-w-xl text-lg font-medium leading-relaxed text-pretty text-foreground">
-                Traballo réunit le site web, la facturation conforme,
-                l&apos;agent IA et les rendez-vous dans un seul tableau de bord —
-                pour 0 à 49 € par mois, prêt en trente minutes, sans compétence
-                technique.
-              </p>
-              <div className="mt-8">
-                <Button asChild size="lg">
-                  <a href={`${APP_URL}/auth/signup`}>
-                    Créer un compte gratuit
-                    <ArrowRight className="size-4" />
-                  </a>
-                </Button>
-              </div>
-            </Reveal>
+      <PageHero
+        title="Le numérique fait pour ceux qui font"
+        lede="Traballo réunit le site web, les factures, les rendez-vous et l'assistant dans une seule application, de 0 à 49 € par mois, sans compétence technique."
+      >
+        <Button asChild size="xl">
+          <a href={`${APP_URL}/auth/signup`}>Créer mon compte gratuit</a>
+        </Button>
+      </PageHero>
 
-            {/* Dictionary-entry card — the brand name, defined */}
-            <Reveal delay={0.1}>
-              <figure className="relative overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-lg">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-blueprint opacity-[0.35] [mask-image:radial-gradient(ellipse_80%_70%_at_100%_0%,black,transparent)]"
-                />
-                <div className="relative">
-                  <DimensionMark label="étymologie" />
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="font-display text-2xl font-semibold text-foreground">
-                      traballo
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      n.&nbsp;m.
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground text-pretty">
-                    Du galicien et du portugais archaïque. Même racine que{" "}
-                    <span className="text-foreground">travail</span>,{" "}
-                    <span className="text-foreground">trabajo</span>,{" "}
-                    <span className="text-foreground">trabalho</span>. Désigne
-                    l&apos;ouvrage réalisé de ses mains — et la fierté qui va
-                    avec.
-                  </p>
-                  <hr className="my-5 border-border" />
-                  <p className="font-mono text-xs leading-relaxed text-copper">
-                    « L&apos;outil doit être à leur service, pas l&apos;inverse. »
-                  </p>
-                </div>
-              </figure>
-            </Reveal>
-          </div>
-        </div>
+      {/* Le nom */}
+      <section className="bg-helmet text-helmet-foreground">
+        <Reveal className="container-page grid gap-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <p className="title-lg">
+            traballo <span className="font-sans text-xl font-medium tracking-normal">n. m.</span>
+          </p>
+          <p className="max-w-[36em] text-xl leading-normal text-pretty">
+            Du galicien et du portugais archaïque. Même racine que travail,
+            trabajo, trabalho. Désigne l&apos;ouvrage réalisé de ses mains, et la
+            fierté qui va avec.
+          </p>
+        </Reveal>
       </section>
 
       {/* Le constat */}
-      <Section>
+      <Section className="bg-card">
         <div className="mx-auto max-w-3xl">
           <SectionIntro
-            align="left"
-            eyebrow="Le constat"
+            align="left" 
             title="Un excellent artisan ne devrait pas perdre un chantier pour une mauvaise présentation en ligne"
           />
           <div className="mt-8 space-y-4 text-lg leading-relaxed text-muted-foreground">
@@ -168,8 +116,8 @@ export default function AProposPage() {
               à des messages. Un électricien jongle avec cinq abonnements qui ne
               se parlent pas.
             </p>
-            <blockquote className="border-l-2 border-copper pl-5">
-              <p className="font-display text-xl font-medium text-foreground text-pretty">
+            <blockquote className="border-0">
+              <p className="font-display text-3xl font-bold leading-tight text-foreground text-pretty">
                 Le savoir-faire est là. Ce qui manque, c&apos;est un outil qui ne
                 se met pas en travers.
               </p>
@@ -183,30 +131,15 @@ export default function AProposPage() {
       </Section>
 
       {/* Valeurs */}
-      <Section className="border-y border-border bg-muted/40">
-        <SectionIntro eyebrow="Ce qui nous guide" title="Nos partis pris" />
-        <RevealGroup className="mt-14 grid gap-6 md:grid-cols-2">
-          {VALUES.map((v, i) => (
+      <Section>
+        <SectionIntro  title="Nos partis pris" />
+        <RevealGroup className="mt-9 grid gap-6 md:grid-cols-2">
+          {VALUES.map((v) => (
             <RevealItem key={v.title}>
-              <article className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-6 -top-6 size-24 rounded-full bg-primary-subtle opacity-0 blur-2xl transition-opacity group-hover:opacity-100"
-                />
-                <div className="relative flex items-center gap-3">
-                  <div className="grid size-11 place-items-center rounded-lg bg-primary-subtle text-primary">
-                    <v.icon className="size-5" />
-                  </div>
-                  <span className="font-mono text-xs font-medium text-muted-foreground">
-                    0{i + 1}
-                  </span>
-                </div>
-                <h3 className="relative mt-4 font-display text-lg font-semibold text-foreground">
-                  {v.title}
-                </h3>
-                <p className="relative mt-2 text-[15px] leading-relaxed text-muted-foreground text-pretty">
-                  {v.text}
-                </p>
+              <article className="h-full rounded-3xl bg-card p-7">
+                <v.icon className="size-7 text-primary" />
+                <h3 className="mt-5 text-xl font-bold">{v.title}</h3>
+                <p className="mt-2 leading-normal text-muted-foreground text-pretty">{v.text}</p>
               </article>
             </RevealItem>
           ))}
@@ -214,20 +147,18 @@ export default function AProposPage() {
       </Section>
 
       {/* Marché */}
-      <Section>
+      <Section className="bg-card">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <SectionIntro
-            align="left"
-            eyebrow="Marché"
+            align="left" 
             title="Un créneau que personne n'occupe"
             lede="Des centaines de milliers de professionnels, un calendrier réglementaire qui se resserre, et aucune offre pensée pour eux dans leur langue."
           />
           <RevealGroup className="grid gap-4 sm:grid-cols-2">
             {MARKET.map((s) => (
               <RevealItem key={s.label}>
-                <div className="hover-lift h-full rounded-xl border border-border bg-card p-5 shadow-sm">
-                  <DimensionMark />
-                  <div className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground">
+                <div className="h-full rounded-2xl bg-background p-6">
+                  <div className="font-display text-3xl font-extrabold tracking-tight text-foreground">
                     <CountUp value={s.value} prefix={s.prefix} locale="fr-FR" />
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground text-pretty">
@@ -237,11 +168,11 @@ export default function AProposPage() {
               </RevealItem>
             ))}
             <RevealItem>
-              <div className="flex h-full flex-col justify-center rounded-xl border border-copper/30 bg-copper-subtle p-5">
-                <div className="font-display text-2xl font-semibold tracking-tight text-copper">
+              <div className="flex h-full flex-col justify-center rounded-2xl bg-deep p-6 text-deep-foreground">
+                <div className="font-display text-3xl font-extrabold tracking-tight">
                   2026 – 2027
                 </div>
-                <p className="mt-1 text-sm text-copper/90 text-pretty">
+                <p className="mt-1 text-sm text-deep-muted text-pretty">
                   calendrier d&apos;obligation de la facture électronique (BE
                   puis FR)
                 </p>
@@ -252,25 +183,19 @@ export default function AProposPage() {
       </Section>
 
       {/* Notre approche */}
-      <Section className="border-y border-border bg-muted/40">
-        <SectionIntro
-          eyebrow="Notre approche"
+      <Section>
+        <SectionIntro 
           title="Construit avec des artisans, pas seulement pour eux"
         />
-        <RevealGroup className="mt-14 grid gap-6 md:grid-cols-3">
+        <RevealGroup className="mt-9 grid gap-6 md:grid-cols-3">
           {APPROACH.map((step) => (
-            <RevealItem key={step.n}>
-              <div className="hover-lift relative h-full rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <span className="font-mono text-sm font-semibold text-copper">
-                  {step.n}
-                </span>
-                <div className="mt-3 grid size-11 place-items-center rounded-lg bg-primary-subtle text-primary">
-                  <step.icon className="size-5" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
+            <RevealItem key={step.title}>
+              <div className="h-full rounded-3xl bg-card p-7">
+                <step.icon className="size-7 text-primary" />
+                <h3 className="mt-5 text-xl font-bold">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                <p className="mt-2 leading-normal text-muted-foreground text-pretty">
                   {step.text}
                 </p>
               </div>
@@ -280,10 +205,9 @@ export default function AProposPage() {
       </Section>
 
       {/* Équipe */}
-      <Section>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>L&apos;équipe</Eyebrow>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <Section className="bg-card">
+        <Reveal className="max-w-2xl">
+          <h2 className="title-lg">
             Une petite équipe, proche du terrain
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">

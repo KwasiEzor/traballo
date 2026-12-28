@@ -29,12 +29,12 @@ export default async function OnboardingPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <header className="border-b border-border">
-        <div className="container-page flex h-16 items-center">
+      <header>
+        <div className="container-page flex h-18 items-center">
           <Logo />
         </div>
       </header>
-      <main className="flex flex-1 items-center justify-center px-6 py-12">
+      <main className="flex flex-1 justify-center px-5 pt-4 pb-16 sm:pt-8">
         <OnboardingWizard businessName={me?.fullName ?? "Votre entreprise"} />
       </main>
     </div>

@@ -5,31 +5,26 @@ import { FOOTER_NAV } from "@/lib/marketing/nav";
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-border bg-muted/40">
+    <footer className="bg-[#1d1b18] text-white dark:bg-[#0f0e0c]">
       <div className="container-page py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-xs">
-            <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Le business pack des artisans francophones. Site web, factures
-              conformes, agent IA et rendez-vous — dans un seul tableau de bord.
+            <Logo className="[&>span:last-child]:text-white" />
+            <p className="mt-4 text-[#cfc8bb]">
+              Le site, les factures et l&apos;agenda des artisans francophones.
             </p>
-            <p className="mt-4 text-xs text-muted-foreground">
-              France · Belgique · Luxembourg
-            </p>
+            <p className="mt-3 text-[15px] text-[#cfc8bb]">France, Belgique, Luxembourg</p>
           </div>
 
           {FOOTER_NAV.map((col) => (
             <div key={col.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
-                {col.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
+              <h3 className="text-lg font-bold">{col.title}</h3>
+              <ul className="mt-2">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-block py-1.5 text-[#cfc8bb] transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -39,14 +34,9 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {year} Traballo. Tous droits réservés.</p>
-          <p>
-            Conforme à la facturation électronique{" "}
-            <span className="text-foreground">2026 / 2027</span> (Factur-X · PEPPOL).
-          </p>
-        </div>
+        <p className="mt-12 text-[15px] text-[#cfc8bb]">
+          © {year} Traballo. Tous droits réservés.
+        </p>
       </div>
     </footer>
   );

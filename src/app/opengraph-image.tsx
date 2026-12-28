@@ -1,16 +1,15 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Traballo — le business pack des artisans";
+export const alt = "Traballo : le business pack des artisans";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BLUE = "#155BA2";
-const INK = "#0F1626";
+const BLUE = "#1C46B8";
 
 async function loadFont(weight: 500 | 700): Promise<ArrayBuffer | null> {
   try {
     const res = await fetch(
-      `https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-${weight}-normal.ttf`
+      `https://cdn.jsdelivr.net/fontsource/fonts/gabarito@latest/latin-${weight}-normal.ttf`
     );
     if (!res.ok) return null;
     return await res.arrayBuffer();
@@ -22,8 +21,8 @@ async function loadFont(weight: 500 | 700): Promise<ArrayBuffer | null> {
 export default async function OpengraphImage() {
   const [medium, bold] = await Promise.all([loadFont(500), loadFont(700)]);
   const fonts = [
-    medium && { name: "Space Grotesk", data: medium, weight: 500 as const },
-    bold && { name: "Space Grotesk", data: bold, weight: 700 as const },
+    medium && { name: "Gabarito", data: medium, weight: 500 as const },
+    bold && { name: "Gabarito", data: bold, weight: 700 as const },
   ].filter(Boolean) as { name: string; data: ArrayBuffer; weight: 500 | 700 }[];
 
   return new ImageResponse(
@@ -35,24 +34,13 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: `linear-gradient(135deg, ${INK} 0%, ${BLUE} 100%)`,
+          background: BLUE,
           color: "#fff",
-          fontFamily: "Space Grotesk, sans-serif",
+          fontFamily: "Gabarito, sans-serif",
           padding: 72,
           position: "relative",
         }}
       >
-        {/* blueprint grid */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-
         {/* top: mark + wordmark */}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div
@@ -87,7 +75,7 @@ export default async function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            Le business pack des artisans
+            Vous faites le chantier. On fait le reste.
           </span>
           <span
             style={{
@@ -97,8 +85,8 @@ export default async function OpengraphImage() {
               maxWidth: 820,
             }}
           >
-            Site web, factures conformes Factur-X, agent IA et rendez-vous —
-            dans un seul tableau de bord.
+            Votre site, vos factures, vos rendez-vous et vos clients dans une seule
+            application.
           </span>
         </div>
 
@@ -112,8 +100,8 @@ export default async function OpengraphImage() {
                 fontWeight: 500,
                 padding: "10px 20px",
                 borderRadius: 999,
-                background: "rgba(255,255,255,0.12)",
-                border: "1px solid rgba(255,255,255,0.2)",
+                background: "#FFC629",
+                color: "#1D1B18",
               }}
             >
               {c}

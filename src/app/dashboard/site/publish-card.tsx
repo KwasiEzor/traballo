@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Check, Copy, ExternalLink, Globe, Loader2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { setSitePublished } from "./actions";
 
 export function PublishCard({
@@ -33,7 +32,7 @@ export function PublishCard({
         return;
       }
       toast.success(
-        next ? "Votre site est en ligne." : "Votre site est hors ligne."
+        next ? "Votre site est en ligne." : "Votre site est hors ligne.",
       );
     });
   }
@@ -49,74 +48,71 @@ export function PublishCard({
   }
 
   return (
-    <Card
+    <section
       className={cn(
-        "border-l-4",
-        published ? "border-l-success" : "border-l-muted-foreground/30"
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl px-6 py-5",
+        published ? "bg-card" : "bg-helmet text-helmet-foreground",
       )}
     >
-      <CardContent className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="min-w-0">
+        <h2 className="flex items-center gap-2.5 text-2xl font-bold">
+          {published && (
             <span
-              className={cn(
-                "size-2.5 rounded-full",
-                published ? "bg-success" : "bg-muted-foreground/40"
-              )}
+              className="size-3 shrink-0 rounded-full bg-success"
               aria-hidden
             />
-            <span className="text-sm font-semibold text-foreground">
-              {published ? "Site en ligne" : "Site hors ligne"}
-            </span>
-            {pending && (
-              <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
-            )}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {published
-              ? "Vos clients peuvent voir votre site à cette adresse."
-              : "Seul vous pouvez le voir. Publiez-le pour le rendre accessible."}
-          </p>
-          <div className="flex items-center gap-1.5 pt-1">
-            <Globe className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="font-mono text-xs text-foreground">
-              {slug}.{rootDomain}
-            </span>
-            <button
-              type="button"
-              onClick={copy}
-              className="text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Copier l'adresse"
-            >
-              {copied ? (
-                <Check className="size-3.5 text-success" />
-              ) : (
-                <Copy className="size-3.5" />
-              )}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          {published && (
-            <Button asChild variant="outline" size="sm">
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                Voir <ExternalLink className="size-4" />
-              </a>
-            </Button>
           )}
-          <Button
+          {published
+            ? "Votre site est en ligne"
+            : "Votre site attend votre accord"}
+          {pending && <Loader2 className="size-5 animate-spin" />}
+        </h2>
+        <p className={cn("mt-1", published && "text-muted-foreground")}>
+          {published
+            ? "Vos clients peuvent le voir à cette adresse."
+            : "Vous seul pouvez le voir. Relisez-le, puis publiez-le."}
+        </p>
+        <div className="flex items-center gap-1.5">
+          <span className="min-w-0 break-all font-semibold">
+            {slug}.{rootDomain}
+          </span>
+          <button
             type="button"
-            size="sm"
-            variant={published ? "outline" : "success"}
-            disabled={pending}
-            onClick={() => toggle(!published)}
+            onClick={copy}
+            className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-foreground/5"
+            aria-label="Copier l'adresse"
           >
-            {pending && <Loader2 className="size-4 animate-spin" />}
-            {published ? "Mettre hors ligne" : "Publier mon site"}
-          </Button>
+            {copied ? (
+              <Check className="size-5" />
+            ) : (
+              <Copy className="size-5" />
+            )}
+          </button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+
+      <div className="flex flex-wrap gap-2.5">
+        {published && (
+          <Button asChild variant="outline">
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              Voir <ExternalLink className="size-4" />
+            </a>
+          </Button>
+        )}
+        <Button
+          type="button"
+
+          variant={published ? "outline" : "primary"}
+          className={cn(
+            !published && "bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85",
+          )}
+          disabled={pending}
+          onClick={() => toggle(!published)}
+        >
+          {pending && <Loader2 className="size-4 animate-spin" />}
+          {published ? "Mettre hors ligne" : "Publier mon site"}
+        </Button>
+      </div>
+    </section>
   );
 }

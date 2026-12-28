@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Settings2 } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
 import { listNotifications } from "@/lib/notifications/feed";
-import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { FilterPills } from "@/components/dashboard/filter-pills";
 import { NotificationList } from "@/components/dashboard/notification-list";
 import { MarkAllReadButton } from "@/components/dashboard/mark-all-read-button";
 import { Button } from "@/components/ui/button";
@@ -53,7 +53,7 @@ export default async function NotificationsPage({
         actions={
           <div className="flex flex-wrap gap-2">
             {unread > 0 && <MarkAllReadButton />}
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" className="border-transparent">
               <Link href="/dashboard/settings?tab=notifications">
                 <Settings2 className="size-4" />
                 Préférences
@@ -63,23 +63,7 @@ export default async function NotificationsPage({
         }
       />
 
-      <nav aria-label="Filtrer les notifications" className="mb-4 flex gap-1.5">
-        {tabs.map((t) => (
-          <Link
-            key={t.label}
-            href={t.href}
-            aria-current={t.active ? "page" : undefined}
-            className={cn(
-              "rounded-full border px-3 py-1 text-sm transition-colors",
-              t.active
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+      <FilterPills label="Filtrer les notifications" items={tabs} className="mb-5" />
 
       {total === 0 ? (
         <EmptyState
@@ -98,7 +82,7 @@ export default async function NotificationsPage({
       )}
 
       {pageCount > 1 && (
-        <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
+        <div className="mt-4 flex items-center justify-between text-muted-foreground">
           <span>
             Page {page} sur {pageCount}
           </span>

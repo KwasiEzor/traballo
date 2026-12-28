@@ -1,32 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+const figtree = Figtree({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
+const gabarito = Gabarito({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-gabarito",
   display: "swap",
 });
 
 const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "traballo.pro";
 
 export const viewport: Viewport = {
-  themeColor: "#155BA2",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4EFE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#181613" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -73,7 +69,7 @@ export default function RootLayout({
     <html
       lang="fr"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}
+      className={`${figtree.variable} ${gabarito.variable}`}
     >
       <head>
         {/* Next's `appleWebApp.capable` doesn't emit this on its own here;

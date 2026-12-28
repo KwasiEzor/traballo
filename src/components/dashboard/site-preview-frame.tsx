@@ -44,8 +44,8 @@ export function SitePreviewFrame({
   }, []);
 
   return (
-    <div className="rounded-xl border border-border bg-card">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
+    <div className="overflow-hidden rounded-2xl bg-card">
+      <div className="flex items-center justify-between gap-3 px-3 py-2">
         <div className="flex items-center gap-1 rounded-lg bg-muted p-0.5">
           {(Object.keys(DEVICES) as Device[]).map((d) => {
             const Icon = DEVICES[d].icon;
@@ -57,7 +57,7 @@ export function SitePreviewFrame({
                 aria-pressed={device === d}
                 aria-label={DEVICES[d].label}
                 className={cn(
-                  "grid size-7 place-items-center rounded-md transition-colors",
+                  "grid size-11 place-items-center rounded-md transition-colors",
                   device === d
                     ? "bg-card text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -87,7 +87,7 @@ export function SitePreviewFrame({
         </div>
       </div>
 
-      <div className="overflow-hidden bg-muted/40 p-4">
+      <div className="overflow-hidden bg-muted/50 p-4">
         <div ref={holderRef} className="mx-auto w-full max-w-full">
           <div
             className="mx-auto max-w-full overflow-hidden rounded-lg border border-border bg-white shadow-sm"
@@ -102,8 +102,8 @@ export function SitePreviewFrame({
             />
           </div>
         </div>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
-          Aperçu du dernier enregistrement — même hors ligne.
+        <p className="mt-3 text-center text-sm text-muted-foreground">
+          Votre site tel qu&apos;il est enregistré, même hors ligne.
         </p>
       </div>
     </div>

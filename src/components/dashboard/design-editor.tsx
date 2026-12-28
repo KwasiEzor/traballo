@@ -121,7 +121,7 @@ export function DesignEditor({
       {/* -------------------------- templates -------------------------- */}
       <Card>
         <CardHeader>
-          <CardTitle>Template</CardTitle>
+          <CardTitle>Modèle</CardTitle>
           <CardDescription>La mise en page générale de votre site.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -146,7 +146,7 @@ export function DesignEditor({
                   <div className="mt-2.5 flex items-center gap-1.5">
                     <span className="text-sm font-semibold text-foreground">{t.name}</span>
                     {t.tier === "premium" && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-copper-subtle px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-copper">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-helmet-subtle px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning-foreground">
                         {locked && <Lock className="size-2.5" />}Pro
                       </span>
                     )}
@@ -160,7 +160,7 @@ export function DesignEditor({
             })}
           </div>
           {template.tier === "premium" && !isPaid && (
-            <p className="mt-3 text-xs text-copper">
+            <p className="mt-3 text-sm text-warning-foreground">
               Aperçu affiché en « Standard » — passez à Pro pour activer ce template.
             </p>
           )}
@@ -288,7 +288,7 @@ export function DesignEditor({
               <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                 Retirer « Créé avec Traballo »
                 {!isPaid && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-copper-subtle px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-copper">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-helmet-subtle px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning-foreground">
                     <Lock className="size-2.5" />
                     Pro
                   </span>
@@ -450,7 +450,7 @@ function SectionRow({
         >
           <span className="text-sm font-medium text-foreground">{m.label}</span>
           {premiumLocked && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-copper-subtle px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-copper">
+            <span className="inline-flex items-center gap-1 rounded-full bg-helmet-subtle px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning-foreground">
               <Lock className="size-2.5" />
               Pro
             </span>
@@ -861,7 +861,7 @@ function Upsell({ onClose }: { onClose: () => void }) {
         className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto grid size-11 place-items-center rounded-full bg-copper-subtle text-copper">
+        <div className="mx-auto grid size-11 place-items-center rounded-full bg-helmet-subtle text-warning-foreground">
           <Sparkles className="size-5" />
         </div>
         <h3 className="mt-4 font-display text-lg font-semibold text-foreground">

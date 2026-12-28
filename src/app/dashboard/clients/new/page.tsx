@@ -10,10 +10,7 @@ export default function NewClientPage() {
     <>
       <PageHeader
         title="Nouveau client"
-        breadcrumb={[
-          { label: "Clients", href: "/dashboard/clients" },
-          { label: "Nouveau" },
-        ]}
+        back={{ label: "Clients", href: "/dashboard/clients" }}
       />
       <Card className="max-w-2xl">
         <CardContent className="pt-6">

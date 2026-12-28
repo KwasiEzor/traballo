@@ -29,10 +29,7 @@ export default async function NewAppointmentPage({
     <>
       <PageHeader
         title="Nouveau rendez-vous"
-        breadcrumb={[
-          { label: "Rendez-vous", href: "/dashboard/appointments" },
-          { label: "Nouveau" },
-        ]}
+        back={{ label: "Agenda", href: "/dashboard/appointments" }}
       />
       <Card className="max-w-2xl">
         <CardContent className="pt-6">

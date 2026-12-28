@@ -58,7 +58,7 @@ export function ContactForm({
         <div className="grid size-14 place-items-center rounded-full bg-success-subtle text-success">
           <CheckCircle2 className="size-7" />
         </div>
-        <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
+        <h3 className="mt-5 font-display text-2xl font-bold text-foreground">
           Message envoyé
         </h3>
         <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-muted-foreground text-pretty">
@@ -72,7 +72,7 @@ export function ContactForm({
   return (
     <form action={action} className="space-y-5">
       <div>
-        <h2 className="font-display text-xl font-semibold text-foreground">
+        <h2 className="font-display text-2xl font-bold text-foreground">
           Écrivez-nous
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">

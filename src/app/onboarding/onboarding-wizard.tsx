@@ -2,29 +2,84 @@
 
 import * as React from "react";
 import { useActionState } from "react";
-import { Check, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BrickWall,
+  Check,
+  Droplets,
+  Grid2x2,
+  Hammer,
+  House,
+  KeyRound,
+  Leaf,
+  Loader2,
+  PaintRoller,
+  SprayCan,
+  Truck,
+  WashingMachine,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
 import { Alert, AlertContent, AlertDescription } from "@/components/ui/alert";
 import { Mascot } from "@/components/shared/mascot";
-import { TRADES, BRAND_COLORS, tradeLabel } from "@/lib/artisan/trades";
+import {
+  TRADES,
+  BRAND_COLORS,
+  tradeLabel,
+  type TradeValue,
+} from "@/lib/artisan/trades";
 import { completeOnboarding, type OnboardingState } from "./actions";
 
-const STEPS = ["Votre métier", "Vous joindre", "Votre identité", "Récapitulatif"];
+const STEPS = [
+  {
+    title: "Quel est votre métier ?",
+    hint: "Je prépare votre site avec les prestations de votre métier.",
+  },
+  {
+    title: "Comment vous joindre ?",
+    hint: "Votre numéro sera bien visible : un geste, et le client vous appelle.",
+  },
+  {
+    title: "Votre couleur",
+    hint: "Celle de votre camionnette, par exemple. Votre site et vos factures la suivront.",
+  },
+  {
+    title: "Tout est bon ?",
+    hint: "Relisez, puis on ouvre l'atelier. Tout reste modifiable.",
+  },
+];
+
+/** Shown first; the others sit behind « Voir les métiers ». */
+const COMMON_TRADES = 6;
+
+const TRADE_ICONS: Record<TradeValue, LucideIcon> = {
+  plombier: Droplets,
+  electricien: Zap,
+  menuisier: Hammer,
+  macon: BrickWall,
+  peintre: PaintRoller,
+  carreleur: Grid2x2,
+  couvreur: House,
+  serrurier: KeyRound,
+  jardinier: Leaf,
+  nettoyage: SprayCan,
+  demenagement: Truck,
+  reparation: WashingMachine,
+  autre: Wrench,
+};
 const initial: OnboardingState = {};
 
 export function OnboardingWizard({ businessName }: { businessName: string }) {
   const [state, action, pending] = useActionState(completeOnboarding, initial);
   const [step, setStep] = React.useState(0);
+  const last = step === STEPS.length - 1;
+  const [allTrades, setAllTrades] = React.useState(false);
   const [form, setForm] = React.useState({
     ownerName: "",
     tradeType: "plombier",
@@ -39,59 +94,51 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
     setForm((f) => ({ ...f, [k]: v }));
 
   const canNext =
-    (step === 0 && form.ownerName.trim().length > 1 && form.serviceArea.trim().length > 1) ||
+    (step === 0 &&
+      form.ownerName.trim().length > 1 &&
+      form.serviceArea.trim().length > 1) ||
     (step === 1 && form.phone.trim().length > 5) ||
     step === 2;
 
   return (
-    <div className="mx-auto w-full max-w-xl">
-      <Mascot
-        key={step === STEPS.length - 1 ? "success" : "welcome"}
-        pose={step === STEPS.length - 1 ? "success" : "welcome"}
-        size={88}
-        className="mx-auto mb-6"
-      />
-
-      {/* Stepper */}
-      <ol className="mb-8 flex items-center gap-2">
-        {STEPS.map((label, i) => (
-          <li key={label} className="flex flex-1 items-center gap-2">
-            <span
-              className={cn(
-                "grid size-7 shrink-0 place-items-center rounded-full border text-xs font-semibold transition-colors",
-                i < step && "border-primary bg-primary text-primary-foreground",
-                i === step && "border-primary text-primary",
-                i > step && "border-border text-muted-foreground"
-              )}
-            >
-              {i < step ? <Check className="size-3.5" /> : i + 1}
-            </span>
-            {i < STEPS.length - 1 && (
-              <span
-                className={cn(
-                  "h-px flex-1",
-                  i < step ? "bg-primary" : "bg-border"
-                )}
-              />
+    <div className="mx-auto w-full max-w-2xl">
+      <div
+        role="img"
+        aria-label={`Étape ${step + 1} sur ${STEPS.length}`}
+        className="flex gap-1.5"
+      >
+        {STEPS.map((s, i) => (
+          <span
+            key={s.title}
+            className={cn(
+              "h-2 flex-1 rounded-full transition-colors",
+              i <= step ? "bg-primary" : "bg-foreground/15",
             )}
-          </li>
+          />
         ))}
-      </ol>
+      </div>
 
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-        Étape {step + 1} / {STEPS.length}
-      </p>
-      <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-foreground">
-        {STEPS[step]}
+      <h1 className="mt-7 text-[2rem] font-extrabold leading-[1.1] sm:text-[2.75rem]">
+        {STEPS[step].title}
       </h1>
+      <div className="mt-5 flex items-center gap-3">
+        <Mascot
+          key={last ? "success" : "welcome"}
+          pose={last ? "success" : "welcome"}
+          size={84}
+        />
+        <p className="rounded-2xl rounded-bl-md bg-card px-4 py-3.5 leading-snug">
+          {STEPS[step].hint}
+        </p>
+      </div>
 
       <form
         action={action}
         onSubmit={(e) => {
-          // Only the final "Récapitulatif" step may submit.
-          if (step !== STEPS.length - 1) e.preventDefault();
+          // Only the final step may submit.
+          if (!last) e.preventDefault();
         }}
-        className="mt-8"
+        className="mt-7"
       >
         {/* Hidden mirrors so the single server action gets everything */}
         {Object.entries(form).map(([k, v]) => (
@@ -107,8 +154,11 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
         )}
 
         {step === 0 && (
-          <div className="space-y-5">
-            <Field label="Votre nom et prénom" error={state.fieldErrors?.ownerName}>
+          <div className="space-y-6">
+            <Field
+              label="Votre nom et prénom"
+              error={state.fieldErrors?.ownerName}
+            >
               <Input
                 value={form.ownerName}
                 onChange={(e) => set("ownerName", e.target.value)}
@@ -116,20 +166,48 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
                 autoFocus
               />
             </Field>
-            <Field label="Votre métier">
-              <Select value={form.tradeType} onValueChange={(v) => set("tradeType", v)}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {TRADES.map((t) => (
-                    <SelectItem key={t.value} value={t.value}>
-                      {t.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
+            <fieldset>
+              <legend className="mb-2 font-semibold">Votre métier</legend>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {TRADES.slice(0, allTrades ? undefined : COMMON_TRADES).map(
+                  (t) => {
+                    const Icon = TRADE_ICONS[t.value];
+                    const active = form.tradeType === t.value;
+                    return (
+                      <button
+                        key={t.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => set("tradeType", t.value)}
+                        className={cn(
+                          "flex min-h-28 flex-col justify-between gap-3 rounded-2xl p-4 text-left font-semibold leading-tight transition-colors",
+                          active
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-card hover:bg-primary-subtle",
+                        )}
+                      >
+                        <Icon
+                          className={cn(
+                            "size-7",
+                            active ? "text-current" : "text-primary",
+                          )}
+                        />
+                        {t.label}
+                      </button>
+                    );
+                  },
+                )}
+              </div>
+              {!allTrades && (
+                <button
+                  type="button"
+                  onClick={() => setAllTrades(true)}
+                  className="mt-2 min-h-11 rounded-md font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  Voir les {TRADES.length} métiers
+                </button>
+              )}
+            </fieldset>
             <Field
               label="Zone d'intervention"
               hint="Villes ou rayon autour de votre atelier."
@@ -145,7 +223,7 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
         )}
 
         {step === 1 && (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <Field label="Téléphone" error={state.fieldErrors?.phone}>
               <Input
                 type="tel"
@@ -155,7 +233,10 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
                 autoFocus
               />
             </Field>
-            <Field label="Numéro WhatsApp" hint="Facultatif — pour le bouton de contact du site.">
+            <Field
+              label="Numéro WhatsApp"
+              hint="Facultatif, pour le bouton de contact du site."
+            >
               <Input
                 type="tel"
                 value={form.whatsappNumber}
@@ -165,7 +246,7 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
             </Field>
             <Field
               label="Adresse de l'atelier"
-              hint="Facultatif. Adresse complète (n°, rue, code postal, ville) — elle place votre atelier sur la carte du site."
+              hint="Facultatif. Adresse complète (n°, rue, code postal, ville) : elle place votre atelier sur la carte du site."
             >
               <Input
                 value={form.address}
@@ -177,8 +258,9 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
         )}
 
         {step === 2 && (
-          <div className="space-y-5">
-            <Field label="Couleur principale" hint="Appliquée à votre site, vos factures et vos e-mails.">
+          <div className="space-y-6">
+            <fieldset>
+              <legend className="sr-only">Couleur principale</legend>
               <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
                 {BRAND_COLORS.map((c) => (
                   <button
@@ -186,17 +268,17 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
                     type="button"
                     onClick={() => set("primaryColor", c.value)}
                     className={cn(
-                      "group relative aspect-square rounded-lg border-2 transition-transform hover:scale-105",
+                      "relative aspect-square rounded-full border-4 border-card outline-3 transition-transform hover:scale-105",
                       form.primaryColor === c.value
-                        ? "border-foreground"
-                        : "border-transparent"
+                        ? "outline-foreground"
+                        : "outline-transparent",
                     )}
                     style={{ backgroundColor: c.value }}
                     aria-label={c.name}
                     aria-pressed={form.primaryColor === c.value}
                   >
                     {form.primaryColor === c.value && (
-                      <Check className="absolute inset-0 m-auto size-4 text-white" />
+                      <Check className="absolute inset-0 m-auto size-6 text-white" />
                     )}
                   </button>
                 ))}
@@ -206,15 +288,15 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
                   type="color"
                   value={form.primaryColor}
                   onChange={(e) => set("primaryColor", e.target.value)}
-                  className="size-9 cursor-pointer rounded-md border border-input bg-card"
+                  className="size-12 cursor-pointer rounded-md border border-input bg-card"
                   aria-label="Couleur personnalisée"
                 />
-                <span className="font-mono text-sm text-muted-foreground">
+                <span className="tabular-nums text-muted-foreground">
                   {form.primaryColor}
                 </span>
               </div>
-            </Field>
-            <p className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+            </fieldset>
+            <p className="rounded-2xl bg-card p-5 text-muted-foreground">
               Le logo se règle plus tard, dans <strong>Mon site</strong>. Vous
               pourrez tout modifier à tout moment.
             </p>
@@ -222,13 +304,15 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
         )}
 
         {step === 3 && (
-          <div className="space-y-3 rounded-xl border border-border bg-card p-5 text-sm">
+          <div className="space-y-3 rounded-2xl bg-card p-6">
             <Row k="Entreprise" v={businessName} />
             <Row k="Responsable" v={form.ownerName || "—"} />
             <Row k="Métier" v={tradeLabel(form.tradeType)} />
             <Row k="Zone" v={form.serviceArea || "—"} />
             <Row k="Téléphone" v={form.phone || "—"} />
-            {form.whatsappNumber && <Row k="WhatsApp" v={form.whatsappNumber} />}
+            {form.whatsappNumber && (
+              <Row k="WhatsApp" v={form.whatsappNumber} />
+            )}
             <Row
               k="Couleur"
               v={
@@ -249,6 +333,7 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
             <Button
               type="button"
               variant="ghost"
+              size="lg"
               onClick={() => setStep((s) => s - 1)}
             >
               <ArrowLeft className="size-4" />
@@ -258,13 +343,14 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
             <span />
           )}
 
-          {step < STEPS.length - 1 ? (
+          {!last ? (
             // Distinct `key` from the submit button below: React must mount a
             // fresh node rather than flip this one's `type` to "submit"
             // mid-click, which would submit the form on "Continuer".
             <Button
               key="next"
               type="button"
+              size="lg"
               disabled={!canNext}
               onClick={() => setStep((s) => s + 1)}
             >
@@ -272,9 +358,9 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
               <ArrowRight className="size-4" />
             </Button>
           ) : (
-            <Button key="submit" type="submit" disabled={pending}>
+            <Button key="submit" type="submit" size="lg" disabled={pending}>
               {pending && <Loader2 className="size-4 animate-spin" />}
-              Terminer et accéder au tableau de bord
+              Ouvrir mon atelier
             </Button>
           )}
         </div>
@@ -295,11 +381,15 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
-      <Label>{label}</Label>
-      {children}
-      {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
-      {error && <p className="text-xs text-destructive">{error}</p>}
+    <div className="space-y-2">
+      <Label className="block">
+        <span className="mb-2 block">{label}</span>
+        {children}
+      </Label>
+      {hint && !error && (
+        <p className="text-[15px] text-muted-foreground">{hint}</p>
+      )}
+      {error && <p className="text-[15px] text-destructive">{error}</p>}
     </div>
   );
 }

@@ -15,11 +15,9 @@ import {
   DialogFooter,
   DialogClose,
 } from "@/components/ui/dialog";
-import { celebrate } from "@/components/shared/celebrate";
+import { MarkPaidButton, RemindInvoiceButton } from "@/components/dashboard/quick-actions";
 import { generateInvoicePDF } from "./actions/generate-pdf";
 import { sendInvoiceEmail } from "./actions/send-invoice";
-import { sendInvoiceReminderAction } from "./actions/send-reminder";
-import { updateInvoiceStatus } from "./actions/update-status";
 
 interface Props {
   invoice: {
@@ -32,9 +30,7 @@ interface Props {
 
 export function InvoiceActions({ invoice }: Props) {
   const router = useRouter();
-  const [busy, setBusy] = React.useState<null | "pdf" | "send" | "remind" | "paid">(
-    null
-  );
+  const [busy, setBusy] = React.useState<null | "pdf" | "send">(null);
   const unpaid = ["sent", "viewed", "overdue"].includes(invoice.status);
 
   async function onPdf() {
@@ -55,24 +51,6 @@ export function InvoiceActions({ invoice }: Props) {
     setBusy(null);
     if ("error" in res && res.error) return toast.error(res.error);
     toast.success(`Facture envoyée à ${invoice.client.name}.`);
-    router.refresh();
-  }
-
-  async function onRemind() {
-    setBusy("remind");
-    const res = await sendInvoiceReminderAction(invoice.id);
-    setBusy(null);
-    if (!res.ok) return toast.error(res.error.message);
-    toast.success(`Relance envoyée à ${invoice.client.name}.`);
-    router.refresh();
-  }
-
-  async function onPaid() {
-    setBusy("paid");
-    const res = await updateInvoiceStatus(invoice.id, "paid");
-    setBusy(null);
-    if ("error" in res && res.error) return toast.error(res.error);
-    celebrate("Facture marquée comme payée.");
     router.refresh();
   }
 
@@ -118,47 +96,25 @@ export function InvoiceActions({ invoice }: Props) {
       )}
 
       {unpaid && (
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="outline" disabled={busy !== null || !invoice.client.email}>
-              {busy === "remind" ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <BellRing className="size-4" />
-              )}
-              Relancer
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Relancer {invoice.client.name}</DialogTitle>
-              <DialogDescription>
-                Un rappel de paiement pour la facture {invoice.invoiceNumber} sera
-                envoyé à {invoice.client.email}, facture en pièce jointe. Une
-                relance par jour au maximum.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="ghost">Annuler</Button>
-              </DialogClose>
-              <DialogClose asChild>
-                <Button onClick={onRemind}>Envoyer la relance</Button>
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      )}
-
-      {unpaid && (
-        <Button variant="success" onClick={onPaid} disabled={busy !== null}>
-          {busy === "paid" ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : (
-            <CheckCircle2 className="size-4" />
-          )}
-          Marquer payée
-        </Button>
+        <>
+          <RemindInvoiceButton
+            invoice={{
+              id: invoice.id,
+              invoiceNumber: invoice.invoiceNumber,
+              clientName: invoice.client.name,
+              clientEmail: invoice.client.email,
+            }}
+            variant="outline"
+            disabled={busy !== null}
+            icon={<BellRing className="size-5" />}
+          />
+          <MarkPaidButton
+            invoiceId={invoice.id}
+            variant="success"
+            disabled={busy !== null}
+            icon={<CheckCircle2 className="size-5" />}
+          />
+        </>
       )}
     </div>
   );

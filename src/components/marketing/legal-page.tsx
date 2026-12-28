@@ -16,10 +16,7 @@ export function LegalPage({
   return (
     <Section className="pt-12">
       <div className="mx-auto max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-          Informations légales
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="title-lg text-foreground">
           {title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -27,8 +24,8 @@ export function LegalPage({
         </p>
 
         {toc && (
-          <nav className="mt-8 rounded-xl border border-border bg-muted/40 p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <nav className="mt-8 rounded-2xl bg-card p-6">
+            <p className="text-lg font-bold text-foreground">
               Sommaire
             </p>
             <ol className="mt-3 space-y-1.5 text-sm">
@@ -48,7 +45,7 @@ export function LegalPage({
 
         <div className="mt-10 space-y-10">{children}</div>
 
-        <div className="mt-14 rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
+        <div className="mt-14 rounded-2xl bg-card p-6 text-muted-foreground">
           Une question sur ce document ?{" "}
           <Link href="/contact" className="font-medium text-primary hover:underline">
             Contactez-nous
@@ -71,10 +68,10 @@ export function LegalSection({
 }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">
+      <h2 className="font-display text-2xl font-bold text-foreground">
         {title}
       </h2>
-      <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+      <div className="mt-3 space-y-3 text-base leading-relaxed text-foreground/80">
         {children}
       </div>
     </section>

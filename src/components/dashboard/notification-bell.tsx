@@ -23,19 +23,25 @@ const REFRESH_MS = 60_000;
 export function NotificationBell({
   unread,
   items,
+  align = "end",
+  poll = true,
 }: {
   unread: number;
   items: FeedItem[];
+  align?: "start" | "end";
+  /** Both shells mount a bell; only one of them refreshes the page. */
+  poll?: boolean;
 }) {
   const router = useRouter();
   const badge = badgeLabel(unread);
 
   React.useEffect(() => {
+    if (!poll) return;
     const id = window.setInterval(() => {
       if (document.visibilityState === "visible") router.refresh();
     }, REFRESH_MS);
     return () => window.clearInterval(id);
-  }, [router]);
+  }, [router, poll]);
 
   const label =
     unread > 0
@@ -46,24 +52,24 @@ export function NotificationBell({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="relative" aria-label={label}>
-          <Bell className="size-5" />
+          <Bell className="size-[22px]" />
           {badge && (
             <span
               aria-hidden
-              className="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground"
+              className="absolute top-0 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-helmet px-1 text-xs font-bold leading-none text-helmet-foreground"
             >
               {badge}
             </span>
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[min(22rem,calc(100vw-2rem))] p-0">
+      <DropdownMenuContent align={align} className="w-[min(22rem,calc(100vw-2rem))] p-0">
         <div className="flex items-center justify-between gap-2 px-4 py-3">
-          <span className="font-display text-sm font-semibold text-foreground">
+          <span className="font-display text-lg font-bold text-foreground">
             Notifications
           </span>
           {unread > 0 && (
-            <MarkAllReadButton variant="ghost" className="h-7 px-2 text-xs" />
+            <MarkAllReadButton variant="ghost" className="h-11 px-3 text-sm" />
           )}
         </div>
         <DropdownMenuSeparator className="m-0" />
@@ -71,7 +77,7 @@ export function NotificationBell({
           <NotificationList items={items} compact />
         </div>
         <DropdownMenuSeparator className="m-0" />
-        <DropdownMenuItem asChild className="justify-center rounded-none py-2.5 text-sm">
+        <DropdownMenuItem asChild className="justify-center rounded-none py-3 text-base font-medium">
           <Link href="/dashboard/notifications">Voir toutes les notifications</Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

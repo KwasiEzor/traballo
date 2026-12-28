@@ -1,15 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { and, eq } from "drizzle-orm";
-import { Clock, User } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
 import { withTenant } from "@/lib/db/tenant";
 import { appointments as apptTable } from "@/db/schema";
-import { formatDate } from "@/lib/utils";
+import { dayLabel, hourLabel } from "@/lib/dashboard/agenda";
+import { parisDate } from "@/lib/time";
+import { ClientLinks } from "@/components/dashboard/client-links";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { AppointmentStatusBadge } from "@/components/dashboard/status-badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { AppointmentActions } from "./appointment-actions";
 
 export const dynamic = "force-dynamic";
@@ -34,64 +33,46 @@ export default async function AppointmentDetailPage({
     <>
       <PageHeader
         title={appt.title}
-        breadcrumb={[
-          { label: "Rendez-vous", href: "/dashboard/appointments" },
-          { label: appt.title },
-        ]}
+        back={{ label: "Agenda", href: "/dashboard/appointments" }}
         actions={<AppointmentActions id={appt.id} status={appt.status} />}
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardContent className="space-y-4 pt-6 text-sm">
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Statut</span>
-              <AppointmentStatusBadge status={appt.status} />
-            </div>
-            <Separator />
-            <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 size-4 text-muted-foreground" />
-              <div>
-                <div className="font-medium text-foreground">
-                  {formatDate(appt.startTime, {
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </div>
-                <div className="text-muted-foreground">
-                  {formatDate(appt.startTime, { hour: "2-digit", minute: "2-digit" })}
-                  {" – "}
-                  {formatDate(appt.endTime, { hour: "2-digit", minute: "2-digit" })}
-                </div>
-              </div>
-            </div>
-            {appt.client && (
-              <div className="flex items-start gap-3">
-                <User className="mt-0.5 size-4 text-muted-foreground" />
-                <Link
-                  href={`/dashboard/clients/${appt.clientId}`}
-                  className="font-medium text-primary hover:underline"
-                >
-                  {appt.client.name}
-                </Link>
-              </div>
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <section className="rounded-2xl bg-deep p-7 text-deep-foreground">
+          <p className="font-display text-[1.75rem] font-bold leading-tight">
+            {dayLabel(parisDate(appt.startTime), parisDate())}
+          </p>
+          <p className="mt-1 text-xl text-deep-muted">
+            {hourLabel(appt.startTime)} à {hourLabel(appt.endTime)}
+          </p>
+          <div className="mt-5">
+            <AppointmentStatusBadge status={appt.status} />
+          </div>
+        </section>
+
+        {appt.client && (
+          <section className="rounded-2xl bg-card p-6">
+            <h2 className="text-[1.375rem] font-bold">
+              <Link href={`/dashboard/clients/${appt.client.id}`} className="hover:underline">
+                {appt.client.name}
+              </Link>
+            </h2>
+            {appt.client.address && (
+              <p className="mt-1 mb-4 whitespace-pre-line text-muted-foreground">
+                {appt.client.address}
+              </p>
             )}
-          </CardContent>
-        </Card>
+            <div className="mt-4">
+              <ClientLinks client={appt.client} />
+            </div>
+          </section>
+        )}
 
         {appt.notes && (
-          <Card>
-            <CardContent className="pt-6">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Notes
-              </div>
-              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">
-                {appt.notes}
-              </p>
-            </CardContent>
-          </Card>
+          <section className="rounded-2xl bg-card p-6 lg:col-span-2">
+            <h2 className="text-[1.375rem] font-bold">Notes</h2>
+            <p className="mt-2 whitespace-pre-line text-[17px] leading-normal">{appt.notes}</p>
+          </section>
         )}
       </div>
     </>

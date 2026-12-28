@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { Sparkles } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
 import { withTenant } from "@/lib/db/tenant";
 import { aiAgentConfig } from "@/db/schema";
 import { isBusinessPlan } from "@/lib/artisan/templates";
 import { getArtisanProfile } from "@/lib/artisan/profile";
 import { PageHeader } from "@/components/dashboard/page-header";
+import { NoticeBand } from "@/components/dashboard/notice-band";
 import { Button } from "@/components/ui/button";
 import { AgentForm } from "./agent-form";
 
-export const metadata: Metadata = { title: "Agent IA" };
+export const metadata: Metadata = { title: "Assistant" };
 export const dynamic = "force-dynamic";
 
 export default async function AgentPage() {
@@ -30,30 +30,23 @@ export default async function AgentPage() {
   return (
     <>
       <PageHeader
-        title="Agent IA"
-        description="Assistant conversationnel sur votre site public — réservé au plan Business."
+        title="Assistant"
+        description="Il répond aux visiteurs de votre site quand vous êtes sur un chantier."
       />
 
       {!business && (
-        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-primary/20 bg-primary-subtle p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Sparkles className="size-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-foreground">
-                L&apos;agent IA fait partie du plan Business
-              </p>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                Vous pouvez le préparer dès maintenant : il s&apos;activera sur
-                votre site dès le passage à Business.
-              </p>
-            </div>
-          </div>
-          <Button asChild size="sm" className="shrink-0">
-            <Link href="/dashboard/settings?tab=abonnement">Passer à Business</Link>
-          </Button>
-        </div>
+        <NoticeBand
+          className="mb-5"
+          title="L'assistant fait partie du plan Business"
+          actions={
+            <Button asChild className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85">
+              <Link href="/dashboard/settings?tab=abonnement">Passer à Business</Link>
+            </Button>
+          }
+        >
+          Préparez-le dès maintenant : il s&apos;activera sur votre site dès le
+          passage à Business.
+        </NoticeBand>
       )}
 
       <AgentForm

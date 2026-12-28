@@ -37,12 +37,11 @@ export function BetaBanner() {
   }
 
   return (
-    <div className="flex items-start gap-3 border-b border-primary/20 bg-primary-subtle px-4 py-2.5 text-sm text-primary sm:px-6">
+    <div className="mx-4 mt-3 flex items-start gap-3 rounded-xl bg-primary-subtle px-4 py-3 text-[15px] text-foreground sm:mx-6 lg:mx-8">
       <p className="flex-1 text-pretty">
         <span className="font-semibold">Traballo est en bêta.</span>{" "}
-        <span className="text-primary/90">
-          Vous pouvez tout utiliser — des correctifs et des améliorations
-          arrivent régulièrement.{" "}
+        <span>
+          Vous pouvez tout utiliser, des améliorations arrivent régulièrement.{" "}
           <a
             href={betaFeedbackUrl()}
             className="font-medium underline underline-offset-2"
@@ -56,9 +55,9 @@ export function BetaBanner() {
         type="button"
         onClick={dismiss}
         aria-label="Masquer ce message"
-        className="-m-1 rounded p-1 text-primary/70 transition-colors hover:bg-primary/10 hover:text-primary"
+        className="-my-2 -mr-2 grid size-11 shrink-0 place-items-center rounded-md hover:bg-foreground/5"
       >
-        <X className="size-4" />
+        <X className="size-5" />
       </button>
     </div>
   );
