@@ -30,6 +30,25 @@ export function tradeLabel(value: string | null | undefined) {
   return TRADES.find((t) => t.value === value)?.label ?? "Artisan";
 }
 
+const WORKSHOP_TRADES: ReadonlySet<string> = new Set<TradeValue>([
+  "coiffure",
+  "couture",
+  "bijouterie",
+  "cordonnerie",
+  "fleuriste",
+  "patisserie",
+  "ceramique",
+  "lutherie",
+]);
+
+/**
+ * Trades whose clients come to the shop or workshop. Their site speaks of
+ * requests and opening hours, not of quotes and call-outs.
+ */
+export function isWorkshopTrade(value: string | null | undefined) {
+  return !!value && WORKSHOP_TRADES.has(value);
+}
+
 /** Brand colour presets (OKLCH-friendly hex) offered during onboarding. */
 export const BRAND_COLORS = [
   { name: "Azur", value: "#1f5fc4" },

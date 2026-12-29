@@ -141,3 +141,4 @@ Turnstile + rate limit en mémoire (par instance, best effort) + honeypot + **pl
 - **Textes** : « métier », « rendez-vous », « client » plutôt que « chantier » partout où l'on s'adresse à tous.
 - **Métiers** : huit ajoutés à `TRADES` (coiffure, couture, bijouterie, cordonnerie, fleuriste, pâtisserie, céramique, ébénisterie/lutherie), avec prestations et photo. L'accueil ne montre que des métiers proposés à l'inscription (testé).
 - **Hero** : quatre métiers en fondu, pause disponible, aucun défilement sous `prefers-reduced-motion`. Palette et typographie inchangées.
+- **Sites des métiers d'atelier ou de boutique** (`isWorkshopTrade`) : textes par défaut sans devis ni intervention. Les métiers qui se déplacent gardent les leurs.

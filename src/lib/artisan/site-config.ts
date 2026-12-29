@@ -9,6 +9,7 @@ import {
   type TemplateId,
 } from "@/lib/artisan/templates";
 import { servicesFor, type PublicSite } from "@/lib/artisan/site-data";
+import { isWorkshopTrade } from "@/lib/artisan/trades";
 import {
   SOCIAL_PLATFORMS,
   normalizeSocialUrl,
@@ -265,11 +266,61 @@ const DEFAULT_TRUST: ServiceItem[] = [
   },
 ];
 
+const WORKSHOP_TRUST: ServiceItem[] = [
+  { title: "À l'écoute", text: "Votre demande est étudiée avec vous, sans jargon." },
+  { title: "Fait avec soin", text: "Chaque réalisation est vérifiée avant de vous être remise." },
+  { title: "Clients satisfaits", text: "Une relation de confiance construite client après client." },
+];
+
+/** Defaults that differ when the client comes to the artisan. */
+function workshopContent(
+  key: SectionKey,
+  site: PublicSite
+): ResolvedSection["content"] | null {
+  const name = firstName(site.ownerName);
+  switch (key) {
+    case "hero":
+      return {
+        eyebrow: site.tradeLabel,
+        headline: `${site.businessName}, le savoir-faire près de chez vous`,
+        subhead: "Une envie, une question, un rendez-vous ? Écrivez-nous ou appelez, nous vous répondons rapidement.",
+      };
+    case "about":
+      return {
+        title: "À propos",
+        body: `${name} vous accueille chez ${site.businessName}. Chaque demande est écoutée, préparée et réalisée avec soin, dans le respect du métier.`,
+      };
+    case "hours":
+      return {
+        title: "Horaires",
+        note: "Appelez-nous avant de passer, nous vous réservons un moment.",
+        days: DEFAULT_HOURS,
+      };
+    case "trust":
+      return { title: "", items: WORKSHOP_TRUST };
+    case "cta":
+      return {
+        title: "Une envie ? Parlons-en.",
+        body: `${name} vous répond rapidement et convient d'un moment avec vous.`,
+      };
+    case "contact":
+      return {
+        title: "Écrivez-nous",
+        body: `Dites-nous ce que vous cherchez, ${name} vous recontacte rapidement.`,
+      };
+    default:
+      return null;
+  }
+}
+
 function defaultContent(
   key: SectionKey,
   site: PublicSite,
   area: string
 ): ResolvedSection["content"] {
+  const workshop = isWorkshopTrade(site.tradeType) && workshopContent(key, site);
+  if (workshop) return workshop;
+
   const t = site.tradeLabel.toLowerCase();
   switch (key) {
     case "hero":
@@ -283,7 +334,7 @@ function defaultContent(
     case "about":
       return {
         title: "À propos",
-        body: `${site.businessName} met son savoir-faire de ${t} à votre service à ${area}. Chaque intervention est réalisée avec soin, dans les règles de l'art et dans les délais convenus. ${firstName(site.ownerName)} vous accompagne du devis à la fin du chantier.`,
+        body: `${site.businessName} met son savoir-faire de ${t} à votre service à ${area}. Chaque intervention est réalisée avec soin, dans les règles de l'art et dans les délais convenus. ${firstName(site.ownerName)} vous accompagne du devis à la fin des travaux.`,
       };
     case "gallery":
       return { title: "Nos réalisations", images: [] };
@@ -389,7 +440,7 @@ export function resolveSiteConfig(
   const chrome: ResolvedChrome = {
     logoUrl: ch.logoUrl || undefined,
     showPhone: ch.showPhone !== false,
-    ctaLabel: ch.ctaLabel?.trim() || "Devis gratuit",
+    ctaLabel: ch.ctaLabel?.trim() || (isWorkshopTrade(site.tradeType) ? "Nous contacter" : "Devis gratuit"),
     footerTagline: ch.footerTagline?.trim() || undefined,
     // "Créé avec Traballo" — removable only on a paid plan (white-label).
     showBadge: !(ch.hideBadge && paid),

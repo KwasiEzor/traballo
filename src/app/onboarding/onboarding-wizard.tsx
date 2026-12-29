@@ -225,8 +225,8 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
               )}
             </fieldset>
             <Field
-              label="Zone d'intervention"
-              hint="Villes ou rayon autour de votre atelier."
+              label="Votre ville ou zone"
+              hint="Votre ville, ou un rayon si vous vous déplacez."
               error={state.fieldErrors?.serviceArea}
             >
               <Input
