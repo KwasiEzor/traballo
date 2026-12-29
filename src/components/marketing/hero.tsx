@@ -89,7 +89,7 @@ export function Hero() {
         className="absolute inset-0 bg-[linear-gradient(#1c0f08a6,transparent_16%,#1c0f0899_30%,#1c0f08_54%)] md:bg-[linear-gradient(#1c0f08b3,transparent_20%,transparent_55%,#1c0f08),linear-gradient(90deg,#1c0f08f2,#1c0f08b3_42%,transparent_72%)]"
       />
       <div className="container-page relative pt-28 pb-12 sm:pb-20">
-        <h1 className="max-w-[6em] font-display text-[clamp(3.75rem,11vw,10rem)] leading-[0.86] font-extrabold">
+        <h1 className="max-w-[6em] font-display text-[clamp(3.6rem,9.2vw,9rem)] leading-[0.96] font-extrabold">
           À&nbsp;vous le&nbsp;métier. À&nbsp;nous le&nbsp;reste.
         </h1>
         <p className="mt-6 max-w-[31em] text-lg leading-normal sm:text-xl">
