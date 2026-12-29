@@ -1,8 +1,8 @@
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { Mascot } from "@/components/shared/mascot";
 
 // Auth pages are served on app.<rootDomain>, where middleware rewrites "/"
 // to the (authenticated) dashboard — so "back to home" must point at the
@@ -11,7 +11,7 @@ const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "traballo.pro";
 const homeUrl = `https://${rootDomain}`;
 
 /**
- * Two-pane auth layout: form on the left, the mascot's blue panel on the
+ * Two-pane auth layout: form on the left, a workshop photo on the
  * right. On mobile the panel collapses.
  */
 export function AuthShell({
@@ -64,14 +64,25 @@ export function AuthShell({
       </div>
 
       <div className="hidden p-4 pl-0 lg:block">
-        <div className="sticky top-4 flex h-[calc(100dvh-2rem)] flex-col items-center justify-center overflow-hidden rounded-[2.5rem] bg-[#1c46b8] px-12 text-white dark:bg-deep">
-          <Mascot pose="welcome" size={340} />
-          <p className="title-lg mt-6 max-w-[11em] text-center">
+        <div className="dark sticky top-4 flex h-[calc(100dvh-2rem)] flex-col justify-end overflow-hidden rounded-[2.5rem] bg-background p-12 text-foreground">
+          <Image
+            src="/photos/artisan-regard.webp"
+            alt=""
+            fill
+            priority
+            sizes="50vw"
+            className="photo-drift object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#1c0f08f2] via-[#1c0f0880] via-45% to-transparent"
+          />
+          <p className="title-xl relative max-w-[8em]">
             Vous faites le&nbsp;chantier. On&nbsp;fait le&nbsp;reste.
           </p>
-          <p className="mt-4 max-w-[26em] text-center text-lg leading-normal text-[#dce5ff]">
+          <p className="relative mt-5 max-w-[26em] text-lg leading-normal">
             Votre site, vos factures et vos rendez-vous au même endroit.
-            Hébergé en Europe, sans engagement.
+            Sans engagement.
           </p>
         </div>
       </div>

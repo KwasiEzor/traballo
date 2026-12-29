@@ -214,7 +214,7 @@ const s = {
     margin: "0 0 8px",
   } as React.CSSProperties,
   btnTd: {
-    backgroundColor: B.blue,
+    backgroundColor: B.accent,
     borderRadius: "10px",
   } as React.CSSProperties,
   btn: {
@@ -239,7 +239,7 @@ const s = {
     letterSpacing: "0.4px",
   } as React.CSSProperties,
   quote: {
-    borderLeft: `3px solid ${B.blue}`,
+    borderLeft: `3px solid ${B.accent}`,
     padding: "4px 0 4px 14px",
     margin: "12px 0",
     fontSize: "14px",
@@ -266,7 +266,7 @@ const s = {
     margin: "0 0 8px",
   } as React.CSSProperties,
   links: { fontSize: "12px", color: B.muted, margin: 0 } as React.CSSProperties,
-  link: { color: B.blue, textDecoration: "none" } as React.CSSProperties,
+  link: { color: B.accent, textDecoration: "none" } as React.CSSProperties,
   fine: {
     fontSize: "11px",
     lineHeight: "16px",

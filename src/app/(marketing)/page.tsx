@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Section, SectionIntro } from "@/components/marketing/section";
 import { Hero } from "@/components/marketing/hero";
-import { DaySteps } from "@/components/marketing/day-steps";
-import { SiteBand } from "@/components/marketing/site-band";
-import { AssistantBand } from "@/components/marketing/assistant-band";
+import { DayStory } from "@/components/marketing/day-story";
+import { TradeWall } from "@/components/marketing/trade-wall";
+import { AppBand } from "@/components/marketing/app-band";
 import { Testimonials } from "@/components/marketing/testimonials";
 import { Faq } from "@/components/marketing/faq";
 import { PricingTiers } from "@/components/marketing/pricing-tiers";
@@ -14,15 +14,15 @@ export default function LandingPage() {
   return (
     <>
       <Hero />
-      <DaySteps />
-      <SiteBand />
-      <AssistantBand />
+      <DayStory />
+      <TradeWall />
+      <AppBand />
 
-      <Section className="overflow-hidden bg-card">
+      <Section className="dark overflow-hidden bg-background text-foreground">
         <Testimonials title="Ils ont rangé le carnet" />
       </Section>
 
-      <Section id="tarifs" className="bg-card pt-0 sm:pt-0">
+      <Section id="tarifs" className="bg-card">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <SectionIntro title="Commencez gratuitement" />
           <Link

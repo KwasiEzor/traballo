@@ -23,10 +23,10 @@ describe("artisanBrand", () => {
         logoUrl: "javascript:alert(1)",
         primaryColor: "red; background:url(x)",
       })
-    ).toEqual({ name: "X", logoUrl: null, color: EMAIL_BRAND.blue });
+    ).toEqual({ name: "X", logoUrl: null, color: EMAIL_BRAND.accent });
     expect(
       artisanBrand({ businessName: "X", logoUrl: null, primaryColor: null })
-    ).toEqual({ name: "X", logoUrl: null, color: EMAIL_BRAND.blue });
+    ).toEqual({ name: "X", logoUrl: null, color: EMAIL_BRAND.accent });
   });
 });
 

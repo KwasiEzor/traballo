@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Gabarito } from "next/font/google";
+import { Barlow_Condensed, Figtree } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -10,9 +10,10 @@ const figtree = Figtree({
   display: "swap",
 });
 
-const gabarito = Gabarito({
+const barlowCondensed = Barlow_Condensed({
+  weight: ["600", "700", "800"],
   subsets: ["latin", "latin-ext"],
-  variable: "--font-gabarito",
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
@@ -20,8 +21,8 @@ const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "traballo.pro";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4EFE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#181613" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF1E4" },
+    { media: "(prefers-color-scheme: dark)", color: "#1C0F08" },
   ],
 };
 
@@ -69,7 +70,7 @@ export default function RootLayout({
     <html
       lang="fr"
       suppressHydrationWarning
-      className={`${figtree.variable} ${gabarito.variable}`}
+      className={`${figtree.variable} ${barlowCondensed.variable}`}
     >
       <head>
         {/* Next's `appleWebApp.capable` doesn't emit this on its own here;

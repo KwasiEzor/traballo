@@ -26,7 +26,7 @@ export function NoticeBand({
     >
       <div className="min-w-0 max-w-[44rem]">
         {title && (
-          <p className="font-display text-2xl font-bold leading-tight tracking-tight">{title}</p>
+          <p className="font-display text-2xl font-bold leading-tight">{title}</p>
         )}
         {children && <div className={cn("text-base leading-normal", title && "mt-1")}>{children}</div>}
       </div>

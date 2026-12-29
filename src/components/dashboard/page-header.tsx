@@ -30,7 +30,7 @@ export function PageHeader({
       )}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
-          <h1 className="text-balance break-words text-[2rem] font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-[2.5rem]">
+          <h1 className="text-balance break-words text-[2rem] font-extrabold leading-[1.1] text-foreground sm:text-[2.5rem]">
             {title}
           </h1>
           {description && <p className="mt-1.5 text-muted-foreground">{description}</p>}

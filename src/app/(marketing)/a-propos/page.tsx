@@ -81,6 +81,8 @@ export default function AProposPage() {
       <PageHero
         title="Le numérique fait pour ceux qui font"
         lede="Traballo réunit le site web, les factures, les rendez-vous et l'assistant dans une seule application, de 0 à 49 € par mois, sans compétence technique."
+        photo="/photos/artisan-regard.webp"
+        photoPosition="50% 14%"
       >
         <Button asChild size="xl">
           <a href={`${APP_URL}/auth/signup`}>Créer mon compte gratuit</a>
@@ -158,7 +160,7 @@ export default function AProposPage() {
             {MARKET.map((s) => (
               <RevealItem key={s.label}>
                 <div className="h-full rounded-2xl bg-background p-6">
-                  <div className="font-display text-3xl font-extrabold tracking-tight text-foreground">
+                  <div className="font-display text-3xl font-extrabold text-foreground">
                     <CountUp value={s.value} prefix={s.prefix} locale="fr-FR" />
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground text-pretty">
@@ -169,7 +171,7 @@ export default function AProposPage() {
             ))}
             <RevealItem>
               <div className="flex h-full flex-col justify-center rounded-2xl bg-deep p-6 text-deep-foreground">
-                <div className="font-display text-3xl font-extrabold tracking-tight">
+                <div className="font-display text-3xl font-extrabold">
                   2026 – 2027
                 </div>
                 <p className="mt-1 text-sm text-deep-muted text-pretty">

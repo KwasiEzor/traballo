@@ -14,7 +14,7 @@ export function Faq({
     <Accordion type="single" collapsible className="w-full">
       {items.map((item, i) => (
         <AccordionItem key={i} value={`item-${i}`}>
-          <AccordionTrigger>{item.q}</AccordionTrigger>
+          <AccordionTrigger className="font-sans">{item.q}</AccordionTrigger>
           <AccordionContent>{item.a}</AccordionContent>
         </AccordionItem>
       ))}

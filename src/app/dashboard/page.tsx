@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone, Plus } from "lucide-react";
 import { requireAuth } from "@/lib/auth";
 import { getArtisanProfile } from "@/lib/artisan/profile";
+import { heroImageFor } from "@/lib/artisan/site-data";
 import {
   getDashboardSummary,
   type DashboardSummary,
@@ -79,7 +81,7 @@ export default async function DashboardHome({
           actions={
             <Button
               asChild
-              className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85"
+              className="bg-[#23140b] text-white hover:bg-[#23140b]/85"
             >
               <Link href="/dashboard/site">Voir mon site</Link>
             </Button>
@@ -92,7 +94,15 @@ export default async function DashboardHome({
 
       <div className="grid gap-5 xl:grid-cols-[3fr_2fr]">
         <div className="flex min-w-0 flex-col gap-5">
-          {next ? <NextJob job={next} today={s.today} /> : <NoJob />}
+          {next ? (
+            <NextJob
+              job={next}
+              today={s.today}
+              photo={heroImageFor(profile?.tradeType ?? null)}
+            />
+          ) : (
+            <NoJob />
+          )}
           {later.length > 0 && (
             <section className="flex-1 rounded-2xl bg-card px-6 pt-5 pb-3">
               <h2 className="text-[1.375rem] font-bold">Ensuite</h2>
@@ -143,7 +153,15 @@ export default async function DashboardHome({
   );
 }
 
-function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
+function NextJob({
+  job,
+  today,
+  photo,
+}: {
+  job: HomeAppointment;
+  today: string;
+  photo: string;
+}) {
   const day = parisDate(job.startTime);
   const route = mapsUrl(job.clientAddress);
   const call = telHref(job.clientPhone);
@@ -152,7 +170,17 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
     .join(", ");
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl bg-deep p-6 text-deep-foreground sm:p-7">
+    <section className="relative isolate flex min-h-80 flex-col gap-5 overflow-hidden rounded-2xl bg-deep p-6 text-deep-foreground sm:p-7">
+      {/* A photo of the artisan's own trade behind the job at hand. */}
+      <Image
+        src={photo}
+        alt=""
+        fill
+        priority
+        sizes="(min-width: 1280px) 60vw, 100vw"
+        className="-z-20 object-cover object-[50%_20%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(#1c0f08b3,#1c0f0873_25%,#1c0f08e6_58%)]" />
       <div className="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold">
         <span>
           {day !== today && `${dayLabel(day, today)}, `}
@@ -162,8 +190,8 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
           {job.startTime <= new Date() ? "En cours" : "Prochain rendez-vous"}
         </span>
       </div>
-      <div>
-        <h2 className="text-[1.75rem] font-bold leading-tight sm:text-4xl">
+      <div className="mt-auto">
+        <h2 className="text-4xl font-extrabold leading-none sm:text-5xl">
           <Link
             href={`/dashboard/appointments/${job.id}`}
             className="hover:underline"
@@ -171,14 +199,13 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
             {job.title}
           </Link>
         </h2>
-        {place && <p className="mt-2 text-[17px] text-deep-muted">{place}</p>}
+        {place && <p className="mt-2 text-[17px]">{place}</p>}
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         {route && (
           <Button
             asChild
             size="lg"
-            className="bg-white text-[#132f80] hover:bg-white/90"
           >
             <a href={route} target="_blank" rel="noopener noreferrer">
               <MapPin className="size-5" /> Itinéraire
@@ -189,7 +216,7 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
           <Button
             asChild
             size="lg"
-            className="bg-white/15 text-white hover:bg-white/25"
+            className="bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"
           >
             <a href={call}>
               <Phone className="size-5" /> Appeler
@@ -200,7 +227,7 @@ function NextJob({ job, today }: { job: HomeAppointment; today: string }) {
           <Button
             asChild
             size="lg"
-            className="bg-white/15 text-white hover:bg-white/25"
+            className="bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"
           >
             <Link href={`/dashboard/appointments/${job.id}`}>
               Voir le rendez-vous

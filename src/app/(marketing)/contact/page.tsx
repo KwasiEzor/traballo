@@ -54,9 +54,11 @@ export default async function ContactPage({
       <PageHero
         title="Parlons de votre activité"
         lede="Vous hésitez encore, vous changez d'outil ou vous avez une question précise ? On vous répond en français, sans script commercial."
+        photo="/photos/peintre.webp"
+        photoPosition="80% 40%"
       />
 
-      <Section className="pt-0 sm:pt-0">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* Left rail */}
           <Reveal className="space-y-4">

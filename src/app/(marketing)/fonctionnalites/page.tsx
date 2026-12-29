@@ -148,7 +148,7 @@ export default function FonctionnalitesPage() {
       <PageHero
         title="Tout ce qu'il faut pour gérer votre activité"
         lede="Quatre outils qui se parlent, et des détails pensés pour l'artisan indépendant."
-        pose="empty"
+        photo="/photos/poncage.webp"
       >
         <nav aria-label="Les quatre outils" className="flex flex-wrap gap-2.5">
           {PILLAR_LINKS.map((p) => (

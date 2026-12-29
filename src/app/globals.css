@@ -2,9 +2,10 @@
 @import "tw-animate-css";
 
 /* ============================================================================
-   Traballo design system — « L'établi »
-   Sable en fond, cartes blanches sans bordure, bleu pour agir, bleu profond
-   pour le chantier en cours, jaune casque pour ce qui est à régler.
+   Traballo design system — « Au cœur du chantier »
+   Lin en fond, cartes blanches sans bordure, orange vif pour agir, bois sombre
+   pour le chantier en cours, ambre pour ce qui est à régler.
+   Le site met la classe `dark` sur ses bandes photo, quel que soit le thème.
    Contrastes AA vérifiés : voir tests/lib/design-tokens.test.ts
    ========================================================================== */
 
@@ -14,71 +15,75 @@
   --radius: 0.875rem;
 
   /* Surfaces & text */
-  --background: #f4efe6;
-  --foreground: #1d1b18;
+  --background: #faf1e4;
+  --foreground: #23140b;
   --card: #ffffff;
-  --card-foreground: #1d1b18;
+  --card-foreground: #23140b;
   --popover: #ffffff;
-  --popover-foreground: #1d1b18;
-  --muted: #ebe4d6;
-  --muted-foreground: #615a50;
+  --popover-foreground: #23140b;
+  --muted: #f1e4d1;
+  --muted-foreground: #6a5443;
 
-  /* Blue — every action */
-  --primary: #1c46b8;
+  /* Burnt orange — links, active items, small accents */
+  --primary: #a83c08;
   --primary-foreground: #ffffff;
-  --primary-strong: #132f80;
-  --primary-subtle: #dce5ff;
+  --primary-strong: #7d2b05;
+  --primary-subtle: #ffe1cc;
 
-  /* Deep blue — the job at hand, featured panels */
-  --deep: #132f80;
-  --deep-foreground: #ffffff;
-  --deep-muted: #d5ddf6;
+  /* Dark wood — the job at hand, featured panels */
+  --deep: #2e1a0f;
+  --deep-foreground: #fff0dc;
+  --deep-muted: #e3c5a6;
 
-  /* Helmet yellow — "to do now". A surface colour, never a text colour on light. */
-  --helmet: #ffc629;
-  --helmet-foreground: #1d1b18;
-  --helmet-subtle: #ffedb8;
+  /* Amber — "to do now". A surface colour, never a text colour on light. */
+  --helmet: #ffb43a;
+  --helmet-foreground: #23140b;
+  --helmet-subtle: #ffe8bf;
 
-  --secondary: #dce5ff;
-  --secondary-foreground: #132f80;
-  --accent: #dce5ff;
-  --accent-foreground: #132f80;
+  /* Vivid orange — the button to press. Always with dark ink. */
+  --action: #ff6b1a;
+  --action-foreground: #1c0f08;
+
+  --secondary: #ffe1cc;
+  --secondary-foreground: #6b2606;
+  --accent: #ffe1cc;
+  --accent-foreground: #6b2606;
 
   /* Status */
   --success: #155c2e;
   --success-foreground: #ffffff;
   --success-subtle: #d8eedd;
-  --warning: #ffc629;
+  --warning: #ffb43a;
   --warning-foreground: #5e4300;
-  --warning-subtle: #ffedb8;
-  --destructive: #a3261b;
+  --warning-subtle: #ffe8bf;
+  --destructive: #a5152f;
   --destructive-foreground: #ffffff;
-  --destructive-subtle: #fbe0db;
+  --destructive-subtle: #fbdfe3;
 
   /* Lines & focus */
-  --border: #e6ded0;
-  --input: #988c75;
-  --ring: #1c46b8;
+  --border: #ead9c2;
+  --input: #9c7f62;
+  --ring: #b8410a;
 
   /* Charts */
-  --chart-1: #1c46b8;
+  --chart-1: #d9540f;
   --chart-2: #155c2e;
-  --chart-3: #c98a00;
-  --chart-4: #7a4fb5;
+  --chart-3: #d99a00;
+  --chart-4: #7a2a3a;
   --chart-5: #0f7f8c;
 
   /* Sidebar (dashboard, admin) */
-  --sidebar: #f4efe6;
-  --sidebar-foreground: #1d1b18;
-  --sidebar-primary: #1c46b8;
+  --sidebar: #faf1e4;
+  --sidebar-foreground: #23140b;
+  --sidebar-primary: #a83c08;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e9e1d2;
-  --sidebar-accent-foreground: #1d1b18;
-  --sidebar-border: #e6ded0;
-  --sidebar-ring: #1c46b8;
+  --sidebar-accent: #f1e4d1;
+  --sidebar-accent-foreground: #23140b;
+  --sidebar-border: #ead9c2;
+  --sidebar-ring: #b8410a;
 
   /* Elevation — warm and rare: floating layers only */
-  --shadow-color: 36 30% 15%;
+  --shadow-color: 24 45% 14%;
   --shadow-xs: none;
   --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.06);
   --shadow-md: 0 4px 14px -4px hsl(var(--shadow-color) / 0.12);
@@ -87,63 +92,67 @@
 }
 
 .dark {
-  --background: #181613;
-  --foreground: #f4efe6;
-  --card: #25221d;
-  --card-foreground: #f4efe6;
-  --popover: #2b2822;
-  --popover-foreground: #f4efe6;
-  --muted: #332f28;
-  --muted-foreground: #b8afa0;
+  --background: #1c0f08;
+  --foreground: #fff0dc;
+  --card: #2c1b11;
+  --card-foreground: #fff0dc;
+  --popover: #342015;
+  --popover-foreground: #fff0dc;
+  --muted: #3b281b;
+  --muted-foreground: #d0b69d;
 
-  --primary: #8fabff;
-  --primary-foreground: #0d1c4a;
-  --primary-strong: #b3c6ff;
-  --primary-subtle: #24315c;
+  --primary: #ff9a5c;
+  --primary-foreground: #2a1206;
+  --primary-strong: #ffb788;
+  --primary-subtle: #4a2812;
 
-  --deep: #1b3a94;
-  --deep-foreground: #ffffff;
-  --deep-muted: #d5ddf6;
+  --deep: #4a2a15;
+  --deep-foreground: #fff0dc;
+  --deep-muted: #e8cdb0;
 
-  --helmet: #ffc629;
-  --helmet-foreground: #1d1b18;
-  --helmet-subtle: #4a3a0c;
+  --helmet: #ffb43a;
+  --helmet-foreground: #23140b;
+  --helmet-subtle: #4d3410;
 
-  --secondary: #24315c;
-  --secondary-foreground: #d5ddf6;
-  --accent: #24315c;
-  --accent-foreground: #d5ddf6;
+  /* Vivid orange — the button to press. Always with dark ink. */
+  --action: #ff6b1a;
+  --action-foreground: #1c0f08;
+
+  --secondary: #4a2812;
+  --secondary-foreground: #ffd9bd;
+  --accent: #4a2812;
+  --accent-foreground: #ffd9bd;
 
   --success: #8fd6a4;
   --success-foreground: #0d2a16;
   --success-subtle: #1d3d28;
-  --warning: #ffc629;
-  --warning-foreground: #ffdf85;
-  --warning-subtle: #4a3a0c;
-  --destructive: #ff9d90;
-  --destructive-foreground: #3a0d08;
-  --destructive-subtle: #4d211b;
+  --warning: #ffb43a;
+  --warning-foreground: #ffd894;
+  --warning-subtle: #4d3410;
+  --destructive: #ff9aa4;
+  --destructive-foreground: #3a0810;
+  --destructive-subtle: #4f1c25;
 
-  --border: #3a352d;
-  --input: #7d7464;
-  --ring: #8fabff;
+  --border: #46321f;
+  --input: #8f735b;
+  --ring: #ff9a5c;
 
-  --chart-1: #8fabff;
+  --chart-1: #ff8a47;
   --chart-2: #8fd6a4;
-  --chart-3: #ffc629;
-  --chart-4: #c5a3f0;
+  --chart-3: #ffb43a;
+  --chart-4: #e59aa9;
   --chart-5: #6fcfda;
 
-  --sidebar: #181613;
-  --sidebar-foreground: #f4efe6;
-  --sidebar-primary: #8fabff;
-  --sidebar-primary-foreground: #0d1c4a;
-  --sidebar-accent: #2b2822;
-  --sidebar-accent-foreground: #f4efe6;
-  --sidebar-border: #3a352d;
-  --sidebar-ring: #8fabff;
+  --sidebar: #1c0f08;
+  --sidebar-foreground: #fff0dc;
+  --sidebar-primary: #ff9a5c;
+  --sidebar-primary-foreground: #2a1206;
+  --sidebar-accent: #342015;
+  --sidebar-accent-foreground: #fff0dc;
+  --sidebar-border: #46321f;
+  --sidebar-ring: #ff9a5c;
 
-  --shadow-color: 36 40% 3%;
+  --shadow-color: 22 50% 3%;
   --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.4);
   --shadow-md: 0 4px 14px -4px hsl(var(--shadow-color) / 0.5);
   --shadow-lg: 0 14px 36px -10px hsl(var(--shadow-color) / 0.6);
@@ -167,6 +176,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
   --color-deep: var(--deep);
   --color-deep-foreground: var(--deep-foreground);
   --color-deep-muted: var(--deep-muted);
@@ -200,7 +211,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-gabarito), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Read outdoors, at arm's length: small text sits one notch above Tailwind's. */
@@ -237,7 +248,7 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-display tracking-[-0.015em] text-balance;
+    @apply font-display tracking-normal text-balance;
   }
 
   ::selection {
@@ -270,13 +281,27 @@
   }
   /* Site Traballo : titres de section */
   .title-xl {
-    @apply font-display text-[clamp(2.5rem,5.3vw,4.375rem)] font-extrabold leading-none tracking-[-0.02em];
+    @apply font-display text-[clamp(3.25rem,7vw,6.5rem)] font-extrabold leading-[0.9] tracking-normal;
   }
   .title-lg {
-    @apply font-display text-[clamp(2rem,3.8vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.015em];
+    @apply font-display text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.95] tracking-normal;
   }
   .container-prose {
     @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
+  }
+  /* Lente avancée dans la photo : le plan ne fige jamais tout à fait. */
+  .photo-drift {
+    animation: photo-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes photo-drift {
+    to {
+      transform: scale(1.1) translate(-1.2%, 0.8%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-drift {
+      animation: none;
+    }
   }
   /* Consistent card hover across marketing: a small lift, a soft shadow. */
   .hover-lift {

@@ -368,7 +368,7 @@ describe("white-label email (artisan brand → their client)", () => {
     const { raw, text } = await rendered(
       InvoiceReminderEmail({
         ...base,
-        brand: { name: "X", logoUrl: null, color: EMAIL_BRAND.blue },
+        brand: { name: "X", logoUrl: null, color: EMAIL_BRAND.accent },
         artisanPhone: null,
         kind: "reminder_j7",
         daysLate: 7,

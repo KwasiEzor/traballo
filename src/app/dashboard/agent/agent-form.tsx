@@ -23,7 +23,7 @@ import type { AiAgentConfig } from "@/db/schema";
 const initial: AgentState = {};
 
 const DEFAULT_OPENING = "Bonjour ! Comment puis-je vous aider ?";
-const BOT = "max-w-[88%] self-start rounded-[1.25rem] rounded-bl-md bg-white px-4 py-3 text-[#1d1b18]";
+const BOT = "max-w-[88%] self-start rounded-[1.25rem] rounded-bl-md bg-white px-4 py-3 text-[#23140b]";
 const VISITOR =
   "max-w-[88%] self-end rounded-[1.25rem] rounded-br-md bg-helmet px-4 py-3 text-helmet-foreground";
 

@@ -64,6 +64,8 @@ export default function TarifsPage() {
       <PageHero
         title="Un prix simple, sans engagement"
         lede="Vous changez de plan ou vous arrêtez quand vous voulez. Aucune carte bancaire à l'inscription."
+        photo="/photos/collegues.webp"
+        photoPosition="50% 25%"
       />
 
       <Section className="bg-card">

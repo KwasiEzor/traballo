@@ -124,3 +124,12 @@ Turnstile + rate limit en mémoire (par instance, best effort) + honeypot + **pl
 - **Mobile** : barre du bas avec « + » central, menu complet en tiroir.
 - **Témoignages conservés** pendant la bêta (décision de Kwasi). **Factur-X / PEPPOL en suspens** : le badge est retiré de la page facture.
 - Développer sur un Postgres local : `src/lib/db/index.ts` envoie `connect_timeout` comme paramètre serveur, que Neon ignore et qu'un Postgres standard refuse.
+
+## 2026-12-29 — « Au cœur du chantier » remplace « L'établi »
+
+- **Pourquoi** : Kwasi trouve le bleu et les aplats froids pour ce métier. Direction choisie parmi trois : photos plein écran, bois sombre, orange vif, journée racontée au défilement.
+- **Rôles des couleurs** : `action` (orange vif, encre sombre) pour les boutons ; `primary` (orange brûlé) pour les liens et l'élément actif, car l'orange vif ne passe pas AA en texte sur fond clair ; `helmet` (ambre) pour ce qui est à régler ; `deep` (bois) pour le chantier en cours.
+- **Bandes photo** : elles portent la classe `dark` quel que soit le thème. Une page qui ouvre sur une photo (`PageHero`) doit figurer dans `PHOTO_HERO_PATHS` (`src/lib/marketing/nav.ts`), sinon l'en-tête reste opaque au-dessus de la photo.
+- **Le premier écran est visible sans animation** : seuls les étincelles et le lent zoom bougent, et rien sous `prefers-reduced-motion`.
+- **Photos** : Pexels, licence libre, dans `public/photos/`. L'accueil de l'application montre la photo du métier de l'artisan (`heroImageFor`).
+- Police de titre : Barlow Condensed (au lieu de Gabarito). Icônes et e-mails Traballo repassés à l'orange ; les sites publics des artisans ne changent pas.

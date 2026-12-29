@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
  * Traballo monogram — a solid "T" on a 100×100 grid with a chiselled foot,
  * evoking a tool's edge. See src/app/traballo-logo-masters/logo-mark.md for
  * the full construction spec. Fill is currentColor so it inherits the
- * badge's foreground (white on the primary-coloured square below).
+ * badge's foreground (dark ink on the orange square below).
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -24,11 +24,11 @@ export function Logo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span className="grid size-9 place-items-center rounded-[0.625rem] bg-[#1c46b8] text-white">
+      <span className="grid size-9 place-items-center rounded-[0.625rem] bg-action text-action-foreground">
         <LogoMark className="size-5" />
       </span>
       {showWordmark && (
-        <span className="font-display text-xl font-extrabold tracking-tight text-foreground">
+        <span className="text-xl font-extrabold tracking-tight text-foreground">
           Traballo
         </span>
       )}
