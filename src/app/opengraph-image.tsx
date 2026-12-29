@@ -4,12 +4,13 @@ export const alt = "Traballo : le business pack des artisans";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BLUE = "#1C46B8";
+const WOOD = "#1C0F08";
+const ORANGE = "#FF6B1A";
 
 async function loadFont(weight: 500 | 700): Promise<ArrayBuffer | null> {
   try {
     const res = await fetch(
-      `https://cdn.jsdelivr.net/fontsource/fonts/gabarito@latest/latin-${weight}-normal.ttf`
+      `https://cdn.jsdelivr.net/fontsource/fonts/barlow-condensed@latest/latin-${weight}-normal.ttf`
     );
     if (!res.ok) return null;
     return await res.arrayBuffer();
@@ -21,8 +22,8 @@ async function loadFont(weight: 500 | 700): Promise<ArrayBuffer | null> {
 export default async function OpengraphImage() {
   const [medium, bold] = await Promise.all([loadFont(500), loadFont(700)]);
   const fonts = [
-    medium && { name: "Gabarito", data: medium, weight: 500 as const },
-    bold && { name: "Gabarito", data: bold, weight: 700 as const },
+    medium && { name: "Barlow Condensed", data: medium, weight: 500 as const },
+    bold && { name: "Barlow Condensed", data: bold, weight: 700 as const },
   ].filter(Boolean) as { name: string; data: ArrayBuffer; weight: 500 | 700 }[];
 
   return new ImageResponse(
@@ -34,9 +35,9 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: BLUE,
-          color: "#fff",
-          fontFamily: "Gabarito, sans-serif",
+          background: WOOD,
+          color: "#FFF0DC",
+          fontFamily: "Barlow Condensed, sans-serif",
           padding: 72,
           position: "relative",
         }}
@@ -48,18 +49,18 @@ export default async function OpengraphImage() {
               width: 72,
               height: 72,
               borderRadius: 18,
-              background: "#fff",
+              background: ORANGE,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <svg width="40" height="40" viewBox="0 0 100 100" fill={BLUE}>
+            <svg width="40" height="40" viewBox="0 0 100 100" fill={WOOD}>
               <path d="M 8,8 L 92,8 L 92,42 L 73,42 L 73,30 L 61,30 L 61,60 L 39,72 L 39,30 L 27,30 L 27,42 L 8,42 Z" />
               <path d="M 61,71 L 39,83 L 39,92 L 61,92 Z" />
             </svg>
           </div>
-          <span style={{ fontSize: 44, fontWeight: 700, letterSpacing: -1 }}>
+          <span style={{ fontSize: 44, fontWeight: 700, letterSpacing: 0 }}>
             Traballo
           </span>
         </div>
@@ -68,10 +69,10 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <span
             style={{
-              fontSize: 76,
+              fontSize: 92,
               fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: -2,
+              lineHeight: 0.95,
+              letterSpacing: 0,
               maxWidth: 900,
             }}
           >
@@ -79,9 +80,9 @@ export default async function OpengraphImage() {
           </span>
           <span
             style={{
-              fontSize: 30,
+              fontSize: 34,
               fontWeight: 500,
-              color: "rgba(255,255,255,0.82)",
+              color: "#E3C5A6",
               maxWidth: 820,
             }}
           >
@@ -96,12 +97,12 @@ export default async function OpengraphImage() {
             <span
               key={c}
               style={{
-                fontSize: 22,
+                fontSize: 26,
                 fontWeight: 500,
                 padding: "10px 20px",
                 borderRadius: 999,
-                background: "#FFC629",
-                color: "#1D1B18",
+                background: "#FFB43A",
+                color: "#23140B",
               }}
             >
               {c}

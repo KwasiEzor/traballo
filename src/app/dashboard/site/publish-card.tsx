@@ -104,7 +104,7 @@ export function PublishCard({
 
           variant={published ? "outline" : "primary"}
           className={cn(
-            !published && "bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85",
+            !published && "bg-[#23140b] text-white hover:bg-[#23140b]/85",
           )}
           disabled={pending}
           onClick={() => toggle(!published)}

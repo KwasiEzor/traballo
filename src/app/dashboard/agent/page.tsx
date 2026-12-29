@@ -39,7 +39,7 @@ export default async function AgentPage() {
           className="mb-5"
           title="L'assistant fait partie du plan Business"
           actions={
-            <Button asChild className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85">
+            <Button asChild className="bg-[#23140b] text-white hover:bg-[#23140b]/85">
               <Link href="/dashboard/settings?tab=abonnement">Passer à Business</Link>
             </Button>
           }

@@ -9,6 +9,9 @@ export const MARKETING_NAV = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** Pages opening on a photo: the header floats over it until the first scroll. */
+export const PHOTO_HERO_PATHS: readonly string[] = ["/", ...MARKETING_NAV.map((l) => l.href)];
+
 export const FOOTER_NAV = [
   {
     title: "Produit",

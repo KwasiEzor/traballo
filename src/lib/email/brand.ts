@@ -10,15 +10,15 @@ export const EMAIL_BRAND = {
   regions: "France · Belgique · Luxembourg",
 
   // Colours (hex — email clients don't do OKLCH).
-  blue: "#155BA2",
-  blueDark: "#0F3F73",
+  accent: "#A83C08",
+  accentDark: "#7D2B05",
   ink: "#111827",
   body: "#374151",
   muted: "#6b7280",
   faint: "#9ca3af",
   border: "#e5e7eb",
   surface: "#ffffff",
-  page: "#f4f6f8",
+  page: "#faf1e4",
 
   logoUrl: `https://www.${ROOT}/icon-192.png`,
   site: `https://www.${ROOT}`,
@@ -53,7 +53,7 @@ export function artisanBrand({
     color:
       primaryColor && /^#[0-9a-fA-F]{6}$/.test(primaryColor)
         ? primaryColor
-        : EMAIL_BRAND.blue,
+        : EMAIL_BRAND.accent,
   };
 }
 

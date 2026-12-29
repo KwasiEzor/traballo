@@ -8,9 +8,9 @@ import { SectionIntro } from "@/components/marketing/section";
 import { TESTIMONIALS } from "@/lib/marketing/content";
 
 const TONES = [
+  "bg-action text-action-foreground",
+  "bg-card text-card-foreground",
   "bg-helmet text-helmet-foreground",
-  "bg-background text-foreground",
-  "bg-primary-subtle text-foreground",
 ];
 
 /** All testimonials in a native scroll-snap row: swipe, scroll or arrows. */
@@ -68,7 +68,7 @@ export function Testimonials({ title }: { title: string }) {
             <figure
               className={cn("flex h-full flex-col rounded-3xl p-7", TONES[i % TONES.length])}
             >
-              <blockquote className="text-lg leading-normal text-pretty">
+              <blockquote className="font-display text-[1.75rem] leading-[1.12] font-bold text-pretty">
                 « {t.quote} »
               </blockquote>
               <figcaption className="mt-auto pt-7">

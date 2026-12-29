@@ -13,6 +13,7 @@ Ouverture de la bêta — `BETA_LAUNCH_PLAN.md`. Le socle notifications recomman
 
 ## Fait
 
+- **Direction « Au cœur du chantier »** (2026-12-29, branche `feat/chaleur`) : nouvelle page d'accueil en photos, palette bois et orange dans tout le site et l'application. Aucune migration, aucune variable d'environnement.
 - **Refonte visuelle « L'établi »** (2026-12-28, branche `feat/refonte-etabli`) : site, inscription, espace artisan. Aucune migration, aucune variable d'environnement. Vérifiée sur une base locale, pas sur la preview.
 - **Notifications** (`NOTIFICATIONS_PLAN.md`, décisions dans `docs/DECISIONS.md`), toutes **en production** le 2026-09-26 :
   - Phase 0 + câblage leads / paiement échoué (`f7d7f09`, `b8ffe1c`).

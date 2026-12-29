@@ -17,6 +17,10 @@ Tracé vectoriel construit par coordonnées, pas de retraçage d'image.
 
 ## Couleurs
 
+Depuis le 2026-12-29 (« Au cœur du chantier »), le mark courant est l'encre
+`#1C0F08` sur carré orange `#FF6B1A` : logo du site, favicon, icônes de `public/`.
+Le tableau et les fichiers ci-dessous décrivent l'ancienne version bleue.
+
 | Usage | Valeur | Contexte |
 |---|---|---|
 | Mark principal | `#155BA2` | fond clair, usage général |

@@ -36,6 +36,8 @@ const TEXT_PAIRS = [
   ["primary", "card"],
   ["primary-foreground", "primary"],
   ["accent-foreground", "primary-subtle"],
+  ["action-foreground", "action"],
+  ["helmet", "deep"],
   ["deep-foreground", "deep"],
   ["deep-muted", "deep"],
   ["helmet-foreground", "helmet"],

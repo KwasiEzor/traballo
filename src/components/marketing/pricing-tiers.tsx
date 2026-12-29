@@ -74,7 +74,7 @@ export function PricingTiers({ onWhite = false }: { onWhite?: boolean }) {
             >
               <h3 className="text-[1.625rem] font-extrabold">{plan.name}</h3>
               <p className="mt-3 flex items-baseline gap-2">
-                <span className="inline-flex items-baseline font-display text-6xl font-extrabold leading-none tracking-tight">
+                <span className="inline-flex items-baseline font-display text-6xl font-extrabold leading-none">
                   <OdometerNumber value={price} />
                   <span>&nbsp;€</span>
                 </span>

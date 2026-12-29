@@ -16,7 +16,7 @@ import {
   SheetClose,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { MARKETING_NAV, APP_URL } from "@/lib/marketing/nav";
+import { MARKETING_NAV, PHOTO_HERO_PATHS, APP_URL } from "@/lib/marketing/nav";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -32,14 +32,16 @@ export function SiteHeader() {
 
   React.useEffect(() => setOpen(false), [pathname]);
 
-  // On the home page the header floats over the hero's blue panel.
-  const overHero = pathname === "/" && !scrolled;
+  const overHero = PHOTO_HERO_PATHS.includes(pathname) && !scrolled;
+  // The home page is mostly photos: its header stays dark all the way down.
+  const dark = overHero || pathname === "/";
 
   return (
     <header
       className={cn(
         "sticky top-0 z-40 w-full transition-colors duration-200",
-        overHero ? "bg-background xl:bg-transparent" : "bg-background",
+        dark && "dark text-foreground",
+        overHero ? "bg-transparent" : "bg-background",
         scrolled && "shadow-md"
       )}
     >
@@ -72,15 +74,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <ThemeToggle className={cn(overHero && "text-white hover:bg-white/15 dark:text-white")} />
-          <Button
-            asChild
-            variant="ghost"
-            className={cn(overHero && "bg-white/12 text-white hover:bg-white/20")}
-          >
+          <ThemeToggle className={cn(dark && "hover:bg-white/15")} />
+          <Button asChild variant="ghost" className={cn(dark && "hover:bg-white/15")}>
             <a href={`${APP_URL}/auth/signin`}>Se connecter</a>
           </Button>
-          <Button asChild variant={overHero ? "helmet" : "primary"}>
+          <Button asChild variant="primary">
             <a href={`${APP_URL}/auth/signup`}>Créer mon compte</a>
           </Button>
         </div>

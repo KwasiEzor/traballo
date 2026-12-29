@@ -5,15 +5,15 @@ import { FOOTER_NAV } from "@/lib/marketing/nav";
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-[#1d1b18] text-white dark:bg-[#0f0e0c]">
+    <footer className="bg-[#23140b] text-white dark:bg-[#140a05]">
       <div className="container-page py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-xs">
             <Logo className="[&>span:last-child]:text-white" />
-            <p className="mt-4 text-[#cfc8bb]">
+            <p className="mt-4 text-[#dcc3a8]">
               Le site, les factures et l&apos;agenda des artisans francophones.
             </p>
-            <p className="mt-3 text-[15px] text-[#cfc8bb]">France, Belgique, Luxembourg</p>
+            <p className="mt-3 text-[15px] text-[#dcc3a8]">France, Belgique, Luxembourg</p>
           </div>
 
           {FOOTER_NAV.map((col) => (
@@ -24,7 +24,7 @@ export function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-block py-1.5 text-[#cfc8bb] transition-colors hover:text-white"
+                      className="inline-block py-1.5 text-[#dcc3a8] transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -34,7 +34,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <p className="mt-12 text-[15px] text-[#cfc8bb]">
+        <p className="mt-12 text-[15px] text-[#dcc3a8]">
           © {year} Traballo. Tous droits réservés.
         </p>
       </div>

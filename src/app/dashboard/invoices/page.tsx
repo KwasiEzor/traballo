@@ -126,14 +126,14 @@ export default async function InvoicesPage({
                   {worst.clientEmail && (
                     <RemindInvoiceButton
                       invoice={worst}
-                      className="bg-[#1d1b18] text-white hover:bg-[#1d1b18]/85"
+                      className="bg-[#23140b] text-white hover:bg-[#23140b]/85"
                     >
                       Relancer maintenant
                     </RemindInvoiceButton>
                   )}
                   <MarkPaidButton
                     invoiceId={worst.id}
-                    className="bg-white/55 text-[#1d1b18] hover:bg-white/75"
+                    className="bg-white/55 text-[#23140b] hover:bg-white/75"
                   />
                 </>
               }
