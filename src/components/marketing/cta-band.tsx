@@ -13,8 +13,8 @@ export function CtaBand({
     <section className="dark relative overflow-hidden bg-background text-foreground">
       <div className="absolute inset-x-0 top-0 h-[26rem] md:h-full">
         <Image
-          src="/photos/macon-sourire.webp"
-          alt="Un maçon souriant, casque jaune, son outil sur l'épaule"
+          src="/photos/boulanger-sourire.webp"
+          alt="Un boulanger souriant derrière sa vitrine"
           fill
           sizes="100vw"
           className="object-cover object-[62%_20%] md:object-[60%_30%]"

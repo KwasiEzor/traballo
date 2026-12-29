@@ -97,6 +97,46 @@ const TRADE_SERVICES: Record<string, { title: string; text: string }[]> = {
     { title: "Pièces détachées", text: "Remplacement de pièces d'origine, garantie sur l'intervention." },
     { title: "Entretien préventif", text: "Contrôle régulier pour prolonger la durée de vie de vos appareils." },
   ],
+  coiffure: [
+    { title: "Coupe & coiffage", text: "Femme, homme, enfant — conseil, coupe et mise en forme." },
+    { title: "Couleur", text: "Coloration, mèches, balayage, après diagnostic du cheveu." },
+    { title: "Barbe", text: "Taille, contours et entretien, au rasoir ou à la tondeuse." },
+  ],
+  couture: [
+    { title: "Retouches", text: "Ourlets, cintrage, fermetures — vos vêtements remis à votre taille." },
+    { title: "Sur mesure", text: "Robes, costumes, tenues de cérémonie, avec essayages." },
+    { title: "Ameublement", text: "Rideaux, coussins et housses cousus à vos dimensions." },
+  ],
+  bijouterie: [
+    { title: "Création sur mesure", text: "Alliances, bagues, pendentifs dessinés avec vous." },
+    { title: "Réparation", text: "Mise à taille, soudure, sertissage, remplacement de fermoirs." },
+    { title: "Montres", text: "Changement de pile et de bracelet, révision, remise en état." },
+  ],
+  cordonnerie: [
+    { title: "Réparation de chaussures", text: "Talons, semelles, coutures — une seconde vie pour vos paires." },
+    { title: "Maroquinerie", text: "Réparation de sacs, ceintures et portefeuilles." },
+    { title: "Pièces sur mesure", text: "Création d'objets en cuir, cousus à la main." },
+  ],
+  fleuriste: [
+    { title: "Bouquets", text: "Compositions de saison, prêtes à offrir ou sur commande." },
+    { title: "Mariages & événements", text: "Bouquet, décoration de table et de lieu, selon votre budget." },
+    { title: "Deuil", text: "Gerbes, couronnes et coussins préparés avec attention." },
+  ],
+  patisserie: [
+    { title: "Gâteaux sur commande", text: "Anniversaires, mariages, baptêmes — goût et décor choisis avec vous." },
+    { title: "Pains & viennoiseries", text: "Fabrication maison, au fil de la journée." },
+    { title: "Réceptions", text: "Buffets sucrés et salés pour particuliers et entreprises." },
+  ],
+  ceramique: [
+    { title: "Pièces utilitaires", text: "Bols, assiettes, tasses tournés et émaillés à l'atelier." },
+    { title: "Commandes", text: "Services de table et pièces uniques, à vos couleurs." },
+    { title: "Cours & stages", text: "Initiation au tour et au modelage, en petit groupe." },
+  ],
+  lutherie: [
+    { title: "Fabrication", text: "Meubles et instruments conçus et réalisés à l'atelier." },
+    { title: "Restauration", text: "Remise en état de pièces anciennes, dans le respect de l'origine." },
+    { title: "Réglage & entretien", text: "Révision, vernis et petites réparations." },
+  ],
 };
 
 const DEFAULT_SERVICES = [
@@ -139,6 +179,14 @@ const TRADES_WITH_PHOTO = new Set([
   "nettoyage",
   "demenagement",
   "reparation",
+  "coiffure",
+  "couture",
+  "bijouterie",
+  "cordonnerie",
+  "fleuriste",
+  "patisserie",
+  "ceramique",
+  "lutherie",
 ]);
 
 /**

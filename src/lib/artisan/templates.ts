@@ -42,7 +42,7 @@ export const SECTION_META: Record<
   hero: { label: "En-tête", hint: "Titre, accroche, boutons.", locked: true },
   services: { label: "Prestations", hint: "Ce que vous proposez." },
   about: { label: "À propos", hint: "Votre approche, votre histoire." },
-  gallery: { label: "Galerie", hint: "Photos de vos chantiers.", premium: true },
+  gallery: { label: "Galerie", hint: "Photos de vos réalisations.", premium: true },
   zones: { label: "Zones d'intervention", hint: "Villes et secteurs couverts." },
   map: {
     label: "Carte",

@@ -261,7 +261,7 @@ const DEFAULT_TRUST: ServiceItem[] = [
   },
   {
     title: "Clients satisfaits",
-    text: "Une relation de confiance construite chantier après chantier.",
+    text: "Une relation de confiance construite client après client.",
   },
 ];
 

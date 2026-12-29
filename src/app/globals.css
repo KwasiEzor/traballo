@@ -2,9 +2,9 @@
 @import "tw-animate-css";
 
 /* ============================================================================
-   Traballo design system — « Au cœur du chantier »
+   Traballo design system — « Au cœur du métier »
    Lin en fond, cartes blanches sans bordure, orange vif pour agir, bois sombre
-   pour le chantier en cours, ambre pour ce qui est à régler.
+   pour le travail en cours, ambre pour ce qui est à régler.
    Le site met la classe `dark` sur ses bandes photo, quel que soit le thème.
    Contrastes AA vérifiés : voir tests/lib/design-tokens.test.ts
    ========================================================================== */

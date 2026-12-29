@@ -133,3 +133,11 @@ Turnstile + rate limit en mémoire (par instance, best effort) + honeypot + **pl
 - **Le premier écran est visible sans animation** : seuls les étincelles et le lent zoom bougent, et rien sous `prefers-reduced-motion`.
 - **Photos** : Pexels, licence libre, dans `public/photos/`. L'accueil de l'application montre la photo du métier de l'artisan (`heroImageFor`).
 - Police de titre : Barlow Condensed (au lieu de Gabarito). Icônes et e-mails Traballo repassés à l'orange ; les sites publics des artisans ne changent pas.
+
+## 2026-12-29 — « Au cœur du métier » : des artisans, plus des ouvriers de chantier
+
+- **Pourquoi** : Kwasi ne reconnaît pas sa cible dans les casques et gilets fluo. En France, 59 % des établissements artisanaux (10 salariés au plus, hors micro-entrepreneurs) sont hors bâtiment ([Insee Première 2137](https://www.insee.fr/fr/statistiques/9097249), données 2023 : 440 500 sur 743 900).
+- **Images** : un artisan, son geste, son lieu. Pas de casque, de gilet ni d'échafaudage sur le site commercial. Les métiers du bâtiment restent présents par le geste (radiateur, tableau électrique).
+- **Textes** : « métier », « rendez-vous », « client » plutôt que « chantier » partout où l'on s'adresse à tous.
+- **Métiers** : huit ajoutés à `TRADES` (coiffure, couture, bijouterie, cordonnerie, fleuriste, pâtisserie, céramique, ébénisterie/lutherie), avec prestations et photo. L'accueil ne montre que des métiers proposés à l'inscription (testé).
+- **Hero** : quatre métiers en fondu, pause disponible, aucun défilement sous `prefers-reduced-motion`. Palette et typographie inchangées.

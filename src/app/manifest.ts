@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Traballo : le chantier pour vous, le reste pour nous",
+    name: "Traballo : à vous le métier, à nous le reste",
     short_name: "Traballo",
     description:
       "Votre site, vos factures, vos rendez-vous et vos clients dans une seule application.",

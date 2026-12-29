@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import type { TradeValue } from "@/lib/artisan/trades";
 
 const WALL: { trade: TradeValue; label: string; photo: string; className?: string }[] = [
-  { trade: "menuisier", label: "Menuisier", photo: "/photos/menuisier.webp", className: "col-span-2 lg:row-span-2" },
-  { trade: "couvreur", label: "Couvreur", photo: "/templates/trades/couvreur.webp" },
-  { trade: "peintre", label: "Peintre", photo: "/photos/peintre.webp", className: "[&_img]:object-[85%_50%]" },
+  { trade: "ceramique", label: "Céramiste", photo: "/photos/tournage.webp", className: "col-span-2 lg:row-span-2" },
+  { trade: "patisserie", label: "Pâtissière", photo: "/templates/trades/patisserie.webp" },
   { trade: "electricien", label: "Électricien", photo: "/templates/trades/electricien.webp" },
-  { trade: "macon", label: "Maçon", photo: "/photos/macon.webp", className: "[&_img]:object-[30%_25%]" },
+  { trade: "cordonnerie", label: "Maroquinier", photo: "/templates/trades/cordonnerie.webp" },
+  { trade: "jardinier", label: "Jardinier", photo: "/templates/trades/jardinier.webp" },
 ];
 
 /** Every trade gets its site: a wall of people and hands at work. */

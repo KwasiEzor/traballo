@@ -78,7 +78,7 @@ export function AuthShell({
             className="absolute inset-0 bg-gradient-to-t from-[#1c0f08f2] via-[#1c0f0880] via-45% to-transparent"
           />
           <p className="title-xl relative max-w-[8em]">
-            Vous faites le&nbsp;chantier. On&nbsp;fait le&nbsp;reste.
+            À vous le&nbsp;métier. À&nbsp;nous le&nbsp;reste.
           </p>
           <p className="relative mt-5 max-w-[26em] text-lg leading-normal">
             Votre site, vos factures et vos rendez-vous au même endroit.

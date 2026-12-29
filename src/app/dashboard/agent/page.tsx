@@ -31,7 +31,7 @@ export default async function AgentPage() {
     <>
       <PageHeader
         title="Assistant"
-        description="Il répond aux visiteurs de votre site quand vous êtes sur un chantier."
+        description="Il répond aux visiteurs de votre site quand vous avez les mains prises."
       />
 
       {!business && (
