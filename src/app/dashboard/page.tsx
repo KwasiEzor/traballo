@@ -323,7 +323,7 @@ function Todo({ summary: s }: { summary: DashboardSummary }) {
         <Mascot pose={count === 0 ? "success" : "welcome"} size={92} />
         <p className="text-lg font-semibold leading-snug">
           {count === 0
-            ? "Rien à régler. Bon chantier !"
+            ? "Rien à régler. Bonne journée !"
             : count === 1
               ? "Une petite chose à régler, et la journée est à vous."
               : `${count} petites choses à régler, et la journée est à vous.`}

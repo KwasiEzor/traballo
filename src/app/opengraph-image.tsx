@@ -76,7 +76,7 @@ export default async function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            Vous faites le chantier. On fait le reste.
+            À vous le métier. À nous le reste.
           </span>
           <span
             style={{

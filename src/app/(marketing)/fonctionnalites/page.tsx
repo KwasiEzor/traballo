@@ -53,7 +53,7 @@ const showcase = [
     description:
       "Choisissez un template à votre métier, ajustez le texte et les couleurs, publiez. Votre site est optimisé pour le mobile et le référencement local dès le départ.",
     points: [
-      "Templates plomberie, électricité, nettoyage, BTP, jardinage…",
+      "Templates coiffure, plomberie, couture, pâtisserie, jardinage…",
       "Sections hero, services, réalisations, avis, zone d'intervention, contact",
       "Boutons d'appel et de devis toujours accessibles",
       "Nom de domaine personnalisé et certificat HTTPS automatique (Pro)",
@@ -115,7 +115,7 @@ const GRID = [
   { icon: Users, title: "Carnet de clients", text: "Fiches contacts, historique des factures et rendez-vous, notes internes." },
   { icon: Bell, title: "Notifications", text: "E-mail et SMS pour les nouveaux leads, RDV et paiements reçus." },
   { icon: Palette, title: "Votre identité", text: "Logo, couleur principale, appliqués au site, aux factures et aux e-mails." },
-  { icon: Smartphone, title: "Mobile d'abord", text: "Tableau de bord et création de facture pensés pour le téléphone, sur le chantier." },
+  { icon: Smartphone, title: "Mobile d'abord", text: "Tableau de bord et création de facture pensés pour le téléphone, entre deux clients." },
   { icon: ShieldCheck, title: "Isolation des données", text: "Chaque compte est cloisonné au niveau de la base de données (RLS)." },
   { icon: RefreshCw, title: "Réversibilité", text: "Export complet JSON / CSV à tout moment, aucune donnée prise en otage." },
   { icon: BarChart3, title: "Tableau de bord", text: "Encaissé, en attente, RDV de la semaine, activité du site en un coup d'œil." },

@@ -3,18 +3,26 @@
 import * as React from "react";
 import { useActionState } from "react";
 import {
+  Amphora,
   ArrowLeft,
   ArrowRight,
   BrickWall,
   Check,
+  Croissant,
   Droplets,
+  Flower2,
+  Footprints,
+  Gem,
   Grid2x2,
+  Guitar,
   Hammer,
   House,
   KeyRound,
   Leaf,
   Loader2,
   PaintRoller,
+  Scissors,
+  Shirt,
   SprayCan,
   Truck,
   WashingMachine,
@@ -71,6 +79,14 @@ const TRADE_ICONS: Record<TradeValue, LucideIcon> = {
   nettoyage: SprayCan,
   demenagement: Truck,
   reparation: WashingMachine,
+  coiffure: Scissors,
+  couture: Shirt,
+  bijouterie: Gem,
+  cordonnerie: Footprints,
+  fleuriste: Flower2,
+  patisserie: Croissant,
+  ceramique: Amphora,
+  lutherie: Guitar,
   autre: Wrench,
 };
 const initial: OnboardingState = {};
@@ -209,8 +225,8 @@ export function OnboardingWizard({ businessName }: { businessName: string }) {
               )}
             </fieldset>
             <Field
-              label="Zone d'intervention"
-              hint="Villes ou rayon autour de votre atelier."
+              label="Votre ville ou zone"
+              hint="Votre ville, ou un rayon si vous vous déplacez."
               error={state.fieldErrors?.serviceArea}
             >
               <Input

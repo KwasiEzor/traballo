@@ -16,12 +16,12 @@ function PhonePreview() {
     >
       <div className="overflow-hidden rounded-[2.2rem] bg-[#faf1e4] text-[15px] text-[#23140b]">
         <div className="relative h-52 text-[#fff0dc]">
-          <Image src="/photos/rabot.webp" alt="" fill sizes="340px" className="object-cover" />
+          <Image src="/photos/essayage.webp" alt="" fill sizes="340px" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1c0f08e6] to-transparent" />
           <div className="absolute inset-x-5 bottom-4">
             <p>Bonjour Jean, à 9 h</p>
-            <p className="font-display text-3xl leading-none font-extrabold">Remplacer l&apos;escalier</p>
-            <p>Mme Bernard, Charleroi</p>
+            <p className="font-display text-3xl leading-none font-extrabold">Essayage du costume</p>
+            <p>M. Dubois, Charleroi</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 px-3.5 pt-3.5 text-center font-bold">
@@ -58,11 +58,11 @@ export function AppBand() {
       <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="font-display text-[clamp(3.1rem,8vw,7.25rem)] leading-[0.88] font-extrabold">
-            Tout le chantier dans la poche
+            Tout l&apos;atelier dans la poche
           </h2>
           <p className="mt-6 max-w-[28em] text-lg leading-normal font-medium sm:text-xl">
-            Le prochain chantier en grand, puis ce qui attend une réponse. De
-            gros boutons, lisibles au soleil, faciles d&apos;une main.
+            Le prochain rendez-vous en grand, puis ce qui attend une réponse. De
+            gros boutons, lisibles d&apos;un coup d&apos;œil, faciles d&apos;une main.
           </p>
         </div>
         <Reveal y={32}>

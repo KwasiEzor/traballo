@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SiteMap } from "@/components/site/site-map";
 import { ReviewsCarousel } from "@/components/site/reviews-carousel";
+import { isWorkshopTrade } from "@/lib/artisan/trades";
 import {
   Phone,
   Mail,
@@ -49,7 +50,7 @@ export function HeroSection({
         className="rounded-lg px-6 py-3 text-center font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"
         style={{ backgroundColor: site.primaryColor }}
       >
-        Demander un devis
+        {isWorkshopTrade(site.tradeType) ? "Nous écrire" : "Demander un devis"}
       </a>
       {site.phone && (
         <a
@@ -71,7 +72,10 @@ export function HeroSection({
     <ul
       className={`mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm ${dark ? "text-white/85" : "text-slate-600"}`}
     >
-      {["Devis gratuit", "Intervention rapide", "Travail garanti"].map((f) => (
+      {(isWorkshopTrade(site.tradeType)
+        ? ["Accueil soigné", "Réponse rapide", "Travail d'artisan"]
+        : ["Devis gratuit", "Intervention rapide", "Travail garanti"]
+      ).map((f) => (
         <li key={f} className="flex items-center gap-1.5">
           <CheckCircle2
             className="size-4"
@@ -496,7 +500,7 @@ export function CtaSection({
             href="#contact"
             className="rounded-lg bg-white px-6 py-3 text-center font-semibold text-slate-900 shadow-lg transition-transform hover:-translate-y-0.5"
           >
-            Demander un devis
+            {isWorkshopTrade(site.tradeType) ? "Nous écrire" : "Demander un devis"}
           </a>
           {site.phone && (
             <a

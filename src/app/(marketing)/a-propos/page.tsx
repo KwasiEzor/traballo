@@ -49,7 +49,7 @@ const VALUES = [
 
 const MARKET = [
   { value: 1_000_000, prefix: "≈ ", label: "artisans inscrits en France (INSEE)" },
-  { value: 180_000, prefix: "≈ ", label: "indépendants du BTP en Belgique" },
+  { value: 440_000, prefix: "≈ ", label: "établissements artisanaux hors bâtiment en France (Insee, 2023)" },
   {
     value: 400_000,
     prefix: "≈ ",
@@ -108,7 +108,7 @@ export default function AProposPage() {
         <div className="mx-auto max-w-3xl">
           <SectionIntro
             align="left" 
-            title="Un excellent artisan ne devrait pas perdre un chantier pour une mauvaise présentation en ligne"
+            title="Un excellent artisan ne devrait pas perdre un client pour une mauvaise présentation en ligne"
           />
           <div className="mt-8 space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>

@@ -130,3 +130,18 @@ describe("resolveSiteConfig chrome — floating buttons", () => {
     expect(c.chrome.showWhatsappButton).toBe(false);
   });
 });
+
+describe("métiers d'atelier ou de boutique", () => {
+  const text = (tradeType: string) =>
+    JSON.stringify(
+      resolveSiteConfig({ ...site("pro"), tradeType, tradeLabel: "Coiffure / barbier" }, "Lyon", "pro", null)
+    );
+
+  it("ne parle ni de devis, ni d'intervention, ni de travaux", () => {
+    expect(text("coiffure")).not.toMatch(/devis|chantier|travaux|intervention (soignée|planifiée)/i);
+  });
+
+  it("garde le devis pour les métiers qui se déplacent", () => {
+    expect(text("plombier")).toMatch(/Devis gratuit/);
+  });
+});

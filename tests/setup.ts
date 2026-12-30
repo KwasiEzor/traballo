@@ -125,3 +125,14 @@ console.error = (...args: unknown[]) => {
   if (typeof args[0] === "string" && args[0].includes("act(")) return;
   originalConsoleError(...args);
 };
+
+// jsdom has no matchMedia: no media query ever matches in tests.
+if (typeof window !== "undefined") {
+  window.matchMedia ??= (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }) as unknown as MediaQueryList;
+}
